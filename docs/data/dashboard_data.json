@@ -1,11 +1,11 @@
 {
   "meta": {
     "app_name": "台股籌碼量化儀表板",
-    "updated_at_taipei": "2026-12-23 15:32 CST",
+    "updated_at_taipei": "2026-12-23 17:36 CST",
     "latest_trade_date": "2026-12-23",
-    "is_rebalance_day": true,
+    "is_rebalance_day": false,
     "last_rebalance_date": "2026-12-23",
-    "next_action_note": "今日為週期再平衡日，請於次一交易日開盤執行買賣換股",
+    "next_action_note": "今日為非換股日，以下為最新籌碼模擬預覽（建議維持現有持股以節省證交稅）",
     "universe_size": 25,
     "model_engine": "LightGBM (Purged Walk-Forward)",
     "is_demo": false
@@ -13,8 +13,8 @@
   "market_regime": {
     "taiex_close": 37271.13,
     "taiex_ret_1d": -0.0569,
-    "usd_twd": 33.132,
-    "usd_twd_chg_5d": 0.0008,
+    "usd_twd": 33.08,
+    "usd_twd_chg_5d": -0.0007,
     "sox_ret_5d": 0.0807,
     "days_to_quarter_end": 6,
     "days_to_year_end": 6,
@@ -36,16 +36,16 @@
   "metrics": {
     "backtest_start": "2024-02-01",
     "backtest_end": "2026-11-25",
-    "rank_ic": -0.001,
-    "icir": -0.0,
-    "strategy_cum_ret": 0.6293,
+    "rank_ic": -0.0062,
+    "icir": -0.02,
+    "strategy_cum_ret": 0.9313,
     "bench_cum_ret": 1.7407,
-    "strategy_cagr": 0.199,
+    "strategy_cagr": 0.2772,
     "bench_cagr": 0.4547,
-    "ann_vol": 0.3307,
-    "sharpe": 0.56,
-    "mdd": -0.4124,
-    "avg_turnover": 0.4075,
+    "ann_vol": 0.3344,
+    "sharpe": 0.78,
+    "mdd": -0.3696,
+    "avg_turnover": 0.4008,
     "top_k": 5,
     "buffer_k": 10,
     "rebalance_freq": 5
@@ -53,20 +53,41 @@
   "actions": {
     "buy": [
       {
+        "stock_id": "2891",
+        "name": "中信金",
+        "rank": 3,
+        "action": "BUY",
+        "close": 55.2,
+        "ret_1d": 0.0018,
+        "ret_5d": 0.011,
+        "ret_20d": -0.1624,
+        "pred_score": 0.6397,
+        "trust_net_lots": -133146,
+        "foreign_net_lots": 110097,
+        "trust_cap_10d": -0.03746,
+        "window_dressing_score": -0.01199,
+        "fx_foreign_divergence": -0.0,
+        "tags": [
+          "綜合因子領先"
+        ]
+      }
+    ],
+    "hold": [
+      {
         "stock_id": "2368",
         "name": "金像電",
         "rank": 1,
-        "action": "BUY",
+        "action": "HOLD",
         "close": 587.0,
         "ret_1d": -0.0913,
         "ret_5d": -0.1011,
         "ret_20d": -0.3514,
-        "pred_score": 0.6913,
-        "trust_net_lots": 0,
-        "foreign_net_lots": 0,
-        "trust_cap_10d": -0.02776,
-        "window_dressing_score": -0.01999,
-        "fx_foreign_divergence": 0.0,
+        "pred_score": 0.6849,
+        "trust_net_lots": -397,
+        "foreign_net_lots": 1886,
+        "trust_cap_10d": -0.02851,
+        "window_dressing_score": -0.02052,
+        "fx_foreign_divergence": -0.0,
         "tags": [
           "綜合因子領先"
         ]
@@ -75,17 +96,17 @@
         "stock_id": "2449",
         "name": "京元電子",
         "rank": 2,
-        "action": "BUY",
+        "action": "HOLD",
         "close": 162.5,
         "ret_1d": -0.0441,
         "ret_5d": 0.0383,
         "ret_20d": -0.0607,
-        "pred_score": 0.6755,
-        "trust_net_lots": 0,
-        "foreign_net_lots": 0,
-        "trust_cap_10d": -0.01982,
-        "window_dressing_score": -0.01665,
-        "fx_foreign_divergence": 0.0,
+        "pred_score": 0.6513,
+        "trust_net_lots": 5286,
+        "foreign_net_lots": -6170,
+        "trust_cap_10d": -0.0157,
+        "window_dressing_score": -0.01319,
+        "fx_foreign_divergence": -0.0,
         "tags": [
           "綜合因子領先"
         ]
@@ -93,18 +114,18 @@
       {
         "stock_id": "1519",
         "name": "華城",
-        "rank": 3,
-        "action": "BUY",
+        "rank": 4,
+        "action": "HOLD",
         "close": 590.0,
         "ret_1d": -0.0216,
         "ret_5d": 0.1111,
         "ret_20d": 0.3626,
-        "pred_score": 0.5936,
-        "trust_net_lots": 0,
-        "foreign_net_lots": 0,
+        "pred_score": 0.5818,
+        "trust_net_lots": -1,
+        "foreign_net_lots": 158,
         "trust_cap_10d": 0.00356,
         "window_dressing_score": 0.00313,
-        "fx_foreign_divergence": 0.0,
+        "fx_foreign_divergence": -0.0,
         "tags": [
           "投信作帳高分"
         ]
@@ -112,61 +133,61 @@
       {
         "stock_id": "2882",
         "name": "國泰金",
-        "rank": 4,
-        "action": "BUY",
+        "rank": 6,
+        "action": "HOLD",
         "close": 94.2,
         "ret_1d": -0.0177,
         "ret_5d": 0.0374,
         "ret_20d": -0.0627,
-        "pred_score": 0.5734,
-        "trust_net_lots": 0,
-        "foreign_net_lots": 0,
-        "trust_cap_10d": 0.00205,
-        "window_dressing_score": 0.00041,
-        "fx_foreign_divergence": 0.0,
-        "tags": [
-          "綜合因子領先"
-        ]
-      },
-      {
-        "stock_id": "3661",
-        "name": "世芯-KY",
-        "rank": 5,
-        "action": "BUY",
-        "close": 4200.0,
-        "ret_1d": -0.0997,
-        "ret_5d": -0.0656,
-        "ret_20d": 0.165,
-        "pred_score": 0.5705,
-        "trust_net_lots": 0,
-        "foreign_net_lots": 0,
-        "trust_cap_10d": 0.01155,
-        "window_dressing_score": 0.00786,
-        "fx_foreign_divergence": 0.0,
+        "pred_score": 0.5561,
+        "trust_net_lots": 9004,
+        "foreign_net_lots": -10553,
+        "trust_cap_10d": 0.00267,
+        "window_dressing_score": 0.00053,
+        "fx_foreign_divergence": -0.0,
         "tags": [
           "投信作帳高分"
         ]
       }
     ],
-    "hold": [],
-    "sell": []
+    "sell": [
+      {
+        "stock_id": "3661",
+        "name": "世芯-KY",
+        "rank": 16,
+        "action": "SELL",
+        "close": 4200.0,
+        "ret_1d": -0.0997,
+        "ret_5d": -0.0656,
+        "ret_20d": 0.165,
+        "pred_score": 0.5255,
+        "trust_net_lots": -41,
+        "foreign_net_lots": 140,
+        "trust_cap_10d": 0.01108,
+        "window_dressing_score": 0.00753,
+        "fx_foreign_divergence": -0.0,
+        "tags": [
+          "投信作帳高分"
+        ]
+      }
+    ]
   },
   "rankings": [
     {
       "stock_id": "2368",
       "name": "金像電",
       "rank": 1,
-      "action": "BUY",
+      "action": "HOLD",
       "close": 587.0,
       "ret_1d": -0.0913,
       "ret_5d": -0.1011,
       "ret_20d": -0.3514,
-      "pred_score": 0.6913,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.02776,
-      "window_dressing_score": -0.01999,
-      "fx_foreign_divergence": 0.0,
+      "pred_score": 0.6849,
+      "trust_net_lots": -397,
+      "foreign_net_lots": 1886,
+      "trust_cap_10d": -0.02851,
+      "window_dressing_score": -0.02052,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "綜合因子領先"
       ]
@@ -175,17 +196,36 @@
       "stock_id": "2449",
       "name": "京元電子",
       "rank": 2,
-      "action": "BUY",
+      "action": "HOLD",
       "close": 162.5,
       "ret_1d": -0.0441,
       "ret_5d": 0.0383,
       "ret_20d": -0.0607,
-      "pred_score": 0.6755,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.01982,
-      "window_dressing_score": -0.01665,
-      "fx_foreign_divergence": 0.0,
+      "pred_score": 0.6513,
+      "trust_net_lots": 5286,
+      "foreign_net_lots": -6170,
+      "trust_cap_10d": -0.0157,
+      "window_dressing_score": -0.01319,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "綜合因子領先"
+      ]
+    },
+    {
+      "stock_id": "2891",
+      "name": "中信金",
+      "rank": 3,
+      "action": "BUY",
+      "close": 55.2,
+      "ret_1d": 0.0018,
+      "ret_5d": 0.011,
+      "ret_20d": -0.1624,
+      "pred_score": 0.6397,
+      "trust_net_lots": -133146,
+      "foreign_net_lots": 110097,
+      "trust_cap_10d": -0.03746,
+      "window_dressing_score": -0.01199,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "綜合因子領先"
       ]
@@ -193,113 +233,75 @@
     {
       "stock_id": "1519",
       "name": "華城",
-      "rank": 3,
-      "action": "BUY",
+      "rank": 4,
+      "action": "HOLD",
       "close": 590.0,
       "ret_1d": -0.0216,
       "ret_5d": 0.1111,
       "ret_20d": 0.3626,
-      "pred_score": 0.5936,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
+      "pred_score": 0.5818,
+      "trust_net_lots": -1,
+      "foreign_net_lots": 158,
       "trust_cap_10d": 0.00356,
       "window_dressing_score": 0.00313,
-      "fx_foreign_divergence": 0.0,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "投信作帳高分"
-      ]
-    },
-    {
-      "stock_id": "2882",
-      "name": "國泰金",
-      "rank": 4,
-      "action": "BUY",
-      "close": 94.2,
-      "ret_1d": -0.0177,
-      "ret_5d": 0.0374,
-      "ret_20d": -0.0627,
-      "pred_score": 0.5734,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.00205,
-      "window_dressing_score": 0.00041,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "綜合因子領先"
-      ]
-    },
-    {
-      "stock_id": "3661",
-      "name": "世芯-KY",
-      "rank": 5,
-      "action": "BUY",
-      "close": 4200.0,
-      "ret_1d": -0.0997,
-      "ret_5d": -0.0656,
-      "ret_20d": 0.165,
-      "pred_score": 0.5705,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.01155,
-      "window_dressing_score": 0.00786,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "投信作帳高分"
-      ]
-    },
-    {
-      "stock_id": "2891",
-      "name": "中信金",
-      "rank": 6,
-      "action": "WATCH",
-      "close": 55.2,
-      "ret_1d": 0.0018,
-      "ret_5d": 0.011,
-      "ret_20d": -0.1624,
-      "pred_score": 0.5687,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.03069,
-      "window_dressing_score": -0.00982,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "中性觀察"
       ]
     },
     {
       "stock_id": "2330",
       "name": "台積電",
-      "rank": 7,
+      "rank": 5,
       "action": "WATCH",
       "close": 2065.0,
       "ret_1d": -0.0373,
       "ret_5d": 0.0223,
       "ret_20d": -0.0364,
       "pred_score": 0.5645,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
+      "trust_net_lots": -67,
+      "foreign_net_lots": -3434,
       "trust_cap_10d": -0.0001,
       "window_dressing_score": -0.0,
-      "fx_foreign_divergence": 0.0,
+      "fx_foreign_divergence": -0.0,
       "tags": [
-        "中性觀察"
+        "綜合因子領先"
       ]
     },
     {
-      "stock_id": "2881",
-      "name": "富邦金",
-      "rank": 8,
-      "action": "WATCH",
-      "close": 125.5,
-      "ret_1d": -0.0195,
-      "ret_5d": 0.0245,
-      "ret_20d": -0.0528,
+      "stock_id": "2882",
+      "name": "國泰金",
+      "rank": 6,
+      "action": "HOLD",
+      "close": 94.2,
+      "ret_1d": -0.0177,
+      "ret_5d": 0.0374,
+      "ret_20d": -0.0627,
       "pred_score": 0.5561,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.00084,
-      "window_dressing_score": -0.00013,
-      "fx_foreign_divergence": 0.0,
+      "trust_net_lots": 9004,
+      "foreign_net_lots": -10553,
+      "trust_cap_10d": 0.00267,
+      "window_dressing_score": 0.00053,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "投信作帳高分"
+      ]
+    },
+    {
+      "stock_id": "2317",
+      "name": "鴻海",
+      "rank": 7,
+      "action": "WATCH",
+      "close": 219.5,
+      "ret_1d": -0.0266,
+      "ret_5d": 0.0354,
+      "ret_20d": 0.063,
+      "pred_score": 0.5516,
+      "trust_net_lots": 8329,
+      "foreign_net_lots": -8561,
+      "trust_cap_10d": 0.00286,
+      "window_dressing_score": 0.00023,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "中性觀察"
       ]
@@ -307,132 +309,18 @@
     {
       "stock_id": "2383",
       "name": "台光電",
-      "rank": 9,
+      "rank": 8,
       "action": "WATCH",
       "close": 3090.0,
       "ret_1d": -0.0885,
       "ret_5d": -0.1815,
       "ret_20d": -0.079,
-      "pred_score": 0.5446,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.00157,
-      "window_dressing_score": -0.00044,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "中性觀察"
-      ]
-    },
-    {
-      "stock_id": "6669",
-      "name": "緯穎",
-      "rank": 10,
-      "action": "WATCH",
-      "close": 1545.0,
-      "ret_1d": -0.0492,
-      "ret_5d": 0.0266,
-      "ret_20d": 0.0804,
-      "pred_score": 0.5405,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.03147,
-      "window_dressing_score": 0.01259,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "投信作帳高分"
-      ]
-    },
-    {
-      "stock_id": "3017",
-      "name": "奇鋐",
-      "rank": 11,
-      "action": "WATCH",
-      "close": 2115.0,
-      "ret_1d": -0.0981,
-      "ret_5d": -0.1038,
-      "ret_20d": -0.169,
-      "pred_score": 0.5382,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.00082,
-      "window_dressing_score": -0.00039,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "中性觀察"
-      ]
-    },
-    {
-      "stock_id": "2303",
-      "name": "聯電",
-      "rank": 12,
-      "action": "WATCH",
-      "close": 82.1,
-      "ret_1d": -0.0442,
-      "ret_5d": -0.0061,
-      "ret_20d": -0.0606,
-      "pred_score": 0.5347,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.00477,
-      "window_dressing_score": 0.00172,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "投信作帳高分"
-      ]
-    },
-    {
-      "stock_id": "2379",
-      "name": "瑞昱",
-      "rank": 13,
-      "action": "WATCH",
-      "close": 856.0,
-      "ret_1d": 0.0071,
-      "ret_5d": 0.2795,
-      "ret_20d": 0.2246,
-      "pred_score": 0.5336,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.03591,
-      "window_dressing_score": -0.02298,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "中性觀察"
-      ]
-    },
-    {
-      "stock_id": "3231",
-      "name": "緯創",
-      "rank": 14,
-      "action": "WATCH",
-      "close": 143.5,
-      "ret_1d": -0.0304,
-      "ret_5d": 0.0035,
-      "ret_20d": -0.0559,
-      "pred_score": 0.533,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.00027,
-      "window_dressing_score": -0.00016,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "中性觀察"
-      ]
-    },
-    {
-      "stock_id": "3034",
-      "name": "聯詠",
-      "rank": 15,
-      "action": "WATCH",
-      "close": 438.5,
-      "ret_1d": -0.0146,
-      "ret_5d": 0.0221,
-      "ret_20d": 0.0257,
-      "pred_score": 0.5316,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.00159,
-      "window_dressing_score": -0.00121,
-      "fx_foreign_divergence": 0.0,
+      "pred_score": 0.5499,
+      "trust_net_lots": -429,
+      "foreign_net_lots": 936,
+      "trust_cap_10d": -0.00277,
+      "window_dressing_score": -0.00078,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "中性觀察"
       ]
@@ -440,37 +328,151 @@
     {
       "stock_id": "2376",
       "name": "技嘉",
-      "rank": 16,
+      "rank": 9,
       "action": "WATCH",
       "close": 236.5,
       "ret_1d": -0.0386,
       "ret_5d": 0.0677,
       "ret_20d": -0.0939,
-      "pred_score": 0.5212,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.02977,
-      "window_dressing_score": 0.02739,
-      "fx_foreign_divergence": 0.0,
+      "pred_score": 0.5483,
+      "trust_net_lots": 2825,
+      "foreign_net_lots": -2545,
+      "trust_cap_10d": 0.03369,
+      "window_dressing_score": 0.031,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "投信作帳高分"
       ]
     },
     {
-      "stock_id": "2382",
-      "name": "廣達",
-      "rank": 17,
+      "stock_id": "3017",
+      "name": "奇鋐",
+      "rank": 10,
       "action": "WATCH",
-      "close": 289.5,
-      "ret_1d": 0.0105,
-      "ret_5d": 0.0966,
-      "ret_20d": 0.1092,
-      "pred_score": 0.5186,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.01468,
-      "window_dressing_score": 0.00352,
-      "fx_foreign_divergence": 0.0,
+      "close": 2115.0,
+      "ret_1d": -0.0981,
+      "ret_5d": -0.1038,
+      "ret_20d": -0.169,
+      "pred_score": 0.5419,
+      "trust_net_lots": -508,
+      "foreign_net_lots": 628,
+      "trust_cap_10d": -0.00211,
+      "window_dressing_score": -0.00101,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "中性觀察"
+      ]
+    },
+    {
+      "stock_id": "6669",
+      "name": "緯穎",
+      "rank": 11,
+      "action": "WATCH",
+      "close": 1545.0,
+      "ret_1d": -0.0492,
+      "ret_5d": 0.0266,
+      "ret_20d": 0.0804,
+      "pred_score": 0.5385,
+      "trust_net_lots": 3609,
+      "foreign_net_lots": -2473,
+      "trust_cap_10d": 0.03765,
+      "window_dressing_score": 0.01506,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "投信作帳高分"
+      ]
+    },
+    {
+      "stock_id": "3034",
+      "name": "聯詠",
+      "rank": 12,
+      "action": "WATCH",
+      "close": 438.5,
+      "ret_1d": -0.0146,
+      "ret_5d": 0.0221,
+      "ret_20d": 0.0257,
+      "pred_score": 0.533,
+      "trust_net_lots": 88,
+      "foreign_net_lots": -131,
+      "trust_cap_10d": -0.00145,
+      "window_dressing_score": -0.0011,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "中性觀察"
+      ]
+    },
+    {
+      "stock_id": "3231",
+      "name": "緯創",
+      "rank": 13,
+      "action": "WATCH",
+      "close": 143.5,
+      "ret_1d": -0.0304,
+      "ret_5d": 0.0035,
+      "ret_20d": -0.0559,
+      "pred_score": 0.533,
+      "trust_net_lots": -21,
+      "foreign_net_lots": -252,
+      "trust_cap_10d": -0.00027,
+      "window_dressing_score": -0.00016,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "中性觀察"
+      ]
+    },
+    {
+      "stock_id": "2881",
+      "name": "富邦金",
+      "rank": 14,
+      "action": "WATCH",
+      "close": 125.5,
+      "ret_1d": -0.0195,
+      "ret_5d": 0.0245,
+      "ret_20d": -0.0528,
+      "pred_score": 0.5307,
+      "trust_net_lots": -7319,
+      "foreign_net_lots": 5572,
+      "trust_cap_10d": -0.00137,
+      "window_dressing_score": -0.00022,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "中性觀察"
+      ]
+    },
+    {
+      "stock_id": "2379",
+      "name": "瑞昱",
+      "rank": 15,
+      "action": "WATCH",
+      "close": 856.0,
+      "ret_1d": 0.0071,
+      "ret_5d": 0.2795,
+      "ret_20d": 0.2246,
+      "pred_score": 0.5282,
+      "trust_net_lots": -1306,
+      "foreign_net_lots": 3090,
+      "trust_cap_10d": -0.03844,
+      "window_dressing_score": -0.0246,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "中性觀察"
+      ]
+    },
+    {
+      "stock_id": "3661",
+      "name": "世芯-KY",
+      "rank": 16,
+      "action": "SELL",
+      "close": 4200.0,
+      "ret_1d": -0.0997,
+      "ret_5d": -0.0656,
+      "ret_20d": 0.165,
+      "pred_score": 0.5255,
+      "trust_net_lots": -41,
+      "foreign_net_lots": 140,
+      "trust_cap_10d": 0.01108,
+      "window_dressing_score": 0.00753,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "投信作帳高分"
       ]
@@ -478,37 +480,75 @@
     {
       "stock_id": "2308",
       "name": "台達電",
-      "rank": 18,
+      "rank": 17,
       "action": "WATCH",
       "close": 990.0,
       "ret_1d": -0.066,
       "ret_5d": 0.0196,
       "ret_20d": -0.0616,
-      "pred_score": 0.5173,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.00108,
-      "window_dressing_score": -0.00013,
-      "fx_foreign_divergence": 0.0,
+      "pred_score": 0.5227,
+      "trust_net_lots": -142,
+      "foreign_net_lots": -880,
+      "trust_cap_10d": -0.00113,
+      "window_dressing_score": -0.00014,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "中性觀察"
       ]
     },
     {
+      "stock_id": "2382",
+      "name": "廣達",
+      "rank": 18,
+      "action": "WATCH",
+      "close": 289.5,
+      "ret_1d": 0.0105,
+      "ret_5d": 0.0966,
+      "ret_20d": 0.1092,
+      "pred_score": 0.5208,
+      "trust_net_lots": 15450,
+      "foreign_net_lots": -7004,
+      "trust_cap_10d": 0.01844,
+      "window_dressing_score": 0.00443,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "投信作帳高分"
+      ]
+    },
+    {
+      "stock_id": "2303",
+      "name": "聯電",
+      "rank": 19,
+      "action": "WATCH",
+      "close": 82.1,
+      "ret_1d": -0.0442,
+      "ret_5d": -0.0061,
+      "ret_20d": -0.0606,
+      "pred_score": 0.5186,
+      "trust_net_lots": 20448,
+      "foreign_net_lots": -24383,
+      "trust_cap_10d": 0.0064,
+      "window_dressing_score": 0.0023,
+      "fx_foreign_divergence": -0.0,
+      "tags": [
+        "投信作帳高分"
+      ]
+    },
+    {
       "stock_id": "2454",
       "name": "聯發科",
-      "rank": 19,
+      "rank": 20,
       "action": "WATCH",
       "close": 3510.0,
       "ret_1d": -0.059,
       "ret_5d": 0.0,
       "ret_20d": -0.037,
       "pred_score": 0.5063,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.00211,
-      "window_dressing_score": -8e-05,
-      "fx_foreign_divergence": 0.0,
+      "trust_net_lots": -640,
+      "foreign_net_lots": -54,
+      "trust_cap_10d": -0.00251,
+      "window_dressing_score": -0.0001,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "中性觀察"
       ]
@@ -516,56 +556,37 @@
     {
       "stock_id": "1513",
       "name": "中興電",
-      "rank": 20,
+      "rank": 21,
       "action": "WATCH",
       "close": 139.0,
       "ret_1d": -0.0071,
       "ret_5d": 0.0335,
       "ret_20d": 0.0451,
-      "pred_score": 0.4955,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": -0.00093,
-      "window_dressing_score": -0.00089,
-      "fx_foreign_divergence": 0.0,
+      "pred_score": 0.5032,
+      "trust_net_lots": -221,
+      "foreign_net_lots": 402,
+      "trust_cap_10d": -0.00137,
+      "window_dressing_score": -0.00131,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "中性觀察"
       ]
     },
     {
-      "stock_id": "2317",
-      "name": "鴻海",
-      "rank": 21,
-      "action": "WATCH",
-      "close": 219.5,
-      "ret_1d": -0.0266,
-      "ret_5d": 0.0354,
-      "ret_20d": 0.063,
-      "pred_score": 0.4954,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.00227,
-      "window_dressing_score": 0.00018,
-      "fx_foreign_divergence": 0.0,
-      "tags": [
-        "中性觀察"
-      ]
-    },
-    {
-      "stock_id": "2603",
-      "name": "長榮",
+      "stock_id": "2357",
+      "name": "華碩",
       "rank": 22,
       "action": "WATCH",
-      "close": 256.5,
-      "ret_1d": -0.0116,
-      "ret_5d": 0.0534,
-      "ret_20d": 0.0158,
-      "pred_score": 0.4882,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.00551,
-      "window_dressing_score": 0.00309,
-      "fx_foreign_divergence": 0.0,
+      "close": 781.0,
+      "ret_1d": -0.0114,
+      "ret_5d": 0.0597,
+      "ret_20d": 0.0156,
+      "pred_score": 0.4804,
+      "trust_net_lots": -7,
+      "foreign_net_lots": 228,
+      "trust_cap_10d": 0.00098,
+      "window_dressing_score": 0.00051,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "投信作帳高分"
       ]
@@ -579,31 +600,31 @@
       "ret_1d": -0.0994,
       "ret_5d": -0.1206,
       "ret_20d": 0.0175,
-      "pred_score": 0.482,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.00786,
-      "window_dressing_score": 0.00346,
-      "fx_foreign_divergence": 0.0,
+      "pred_score": 0.4738,
+      "trust_net_lots": -1734,
+      "foreign_net_lots": 1065,
+      "trust_cap_10d": 0.00477,
+      "window_dressing_score": 0.0021,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "投信作帳高分"
       ]
     },
     {
-      "stock_id": "2357",
-      "name": "華碩",
+      "stock_id": "2603",
+      "name": "長榮",
       "rank": 24,
       "action": "WATCH",
-      "close": 781.0,
-      "ret_1d": -0.0114,
-      "ret_5d": 0.0597,
-      "ret_20d": 0.0156,
-      "pred_score": 0.4804,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.00099,
-      "window_dressing_score": 0.00051,
-      "fx_foreign_divergence": 0.0,
+      "close": 256.5,
+      "ret_1d": -0.0116,
+      "ret_5d": 0.0534,
+      "ret_20d": 0.0158,
+      "pred_score": 0.44,
+      "trust_net_lots": 1463,
+      "foreign_net_lots": -1538,
+      "trust_cap_10d": 0.00619,
+      "window_dressing_score": 0.00347,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "投信作帳高分"
       ]
@@ -617,12 +638,12 @@
       "ret_1d": -0.0099,
       "ret_5d": 0.0808,
       "ret_20d": 0.0789,
-      "pred_score": 0.4242,
-      "trust_net_lots": 0,
-      "foreign_net_lots": 0,
-      "trust_cap_10d": 0.00214,
-      "window_dressing_score": 0.00171,
-      "fx_foreign_divergence": 0.0,
+      "pred_score": 0.4128,
+      "trust_net_lots": 2452,
+      "foreign_net_lots": 729,
+      "trust_cap_10d": 0.00284,
+      "window_dressing_score": 0.00228,
+      "fx_foreign_divergence": -0.0,
       "tags": [
         "投信作帳高分"
       ]
@@ -632,3998 +653,3998 @@
     {
       "feature": "vol_20d",
       "label": "20日波動率",
-      "weight": 0.1131
+      "weight": 0.1118
     },
     {
       "feature": "mkt_cap_rank",
       "label": "市值橫斷面排名",
-      "weight": 0.0919
+      "weight": 0.0924
     },
     {
       "feature": "trust_cap_10d",
       "label": "投信 10日鎖碼比",
-      "weight": 0.0771
+      "weight": 0.0776
     },
     {
       "feature": "foreign_cap_10d",
       "label": "外資 10日鎖碼比",
-      "weight": 0.0731
-    },
-    {
-      "feature": "ret_20d",
-      "label": "個股 20日動能",
-      "weight": 0.0704
+      "weight": 0.0729
     },
     {
       "feature": "cos_day",
       "label": "年週期餘弦編碼",
-      "weight": 0.0688
+      "weight": 0.07
+    },
+    {
+      "feature": "ret_20d",
+      "label": "個股 20日動能",
+      "weight": 0.0696
     },
     {
       "feature": "days_to_year_end",
       "label": "距年底交易日數",
-      "weight": 0.0655
+      "weight": 0.065
     },
     {
-      "feature": "sin_day",
-      "label": "年週期正弦編碼",
-      "weight": 0.061
+      "feature": "days_to_quarter_end",
+      "label": "距季底交易日數",
+      "weight": 0.0602
     }
   ],
   "equity_curve": [
     {
       "date": "2024-02-01",
-      "strategy": 1.0081,
+      "strategy": 1.018,
       "benchmark": 1.0044,
       "drawdown": 0.0
     },
     {
       "date": "2024-02-02",
-      "strategy": 1.0069,
+      "strategy": 1.0089,
       "benchmark": 1.0095,
-      "drawdown": -0.0011
+      "drawdown": -0.0088
     },
     {
       "date": "2024-02-05",
-      "strategy": 1.0067,
+      "strategy": 1.0114,
       "benchmark": 1.0115,
-      "drawdown": -0.0014
+      "drawdown": -0.0064
     },
     {
       "date": "2024-02-15",
-      "strategy": 1.0334,
+      "strategy": 1.0264,
       "benchmark": 1.0422,
       "drawdown": 0.0
     },
     {
       "date": "2024-02-16",
-      "strategy": 1.0493,
+      "strategy": 1.0298,
       "benchmark": 1.0401,
       "drawdown": 0.0
     },
     {
       "date": "2024-02-19",
-      "strategy": 1.0583,
+      "strategy": 1.0396,
       "benchmark": 1.0417,
       "drawdown": 0.0
     },
     {
       "date": "2024-02-20",
-      "strategy": 1.0774,
+      "strategy": 1.0649,
       "benchmark": 1.0483,
       "drawdown": 0.0
     },
     {
       "date": "2024-02-21",
-      "strategy": 1.0789,
+      "strategy": 1.0606,
       "benchmark": 1.044,
-      "drawdown": 0.0
+      "drawdown": -0.004
     },
     {
       "date": "2024-02-22",
-      "strategy": 1.1108,
+      "strategy": 1.0804,
       "benchmark": 1.0538,
       "drawdown": 0.0
     },
     {
       "date": "2024-02-23",
-      "strategy": 1.1214,
+      "strategy": 1.0854,
       "benchmark": 1.0559,
       "drawdown": 0.0
     },
     {
       "date": "2024-02-26",
-      "strategy": 1.1036,
+      "strategy": 1.0802,
       "benchmark": 1.0592,
-      "drawdown": -0.0159
+      "drawdown": -0.0048
     },
     {
       "date": "2024-02-27",
-      "strategy": 1.0982,
+      "strategy": 1.0675,
       "benchmark": 1.0539,
-      "drawdown": -0.0206
+      "drawdown": -0.0165
     },
     {
       "date": "2024-02-29",
-      "strategy": 1.1354,
+      "strategy": 1.1136,
       "benchmark": 1.0602,
       "drawdown": 0.0
     },
     {
       "date": "2024-03-01",
-      "strategy": 1.1486,
+      "strategy": 1.1072,
       "benchmark": 1.0585,
-      "drawdown": 0.0
+      "drawdown": -0.0057
     },
     {
       "date": "2024-03-04",
-      "strategy": 1.1524,
+      "strategy": 1.11,
       "benchmark": 1.0791,
-      "drawdown": 0.0
+      "drawdown": -0.0032
     },
     {
       "date": "2024-03-05",
-      "strategy": 1.1618,
+      "strategy": 1.1213,
       "benchmark": 1.0837,
       "drawdown": 0.0
     },
     {
       "date": "2024-03-06",
-      "strategy": 1.1986,
+      "strategy": 1.1391,
       "benchmark": 1.09,
       "drawdown": 0.0
     },
     {
       "date": "2024-03-07",
-      "strategy": 1.2008,
+      "strategy": 1.1181,
       "benchmark": 1.1008,
-      "drawdown": 0.0
+      "drawdown": -0.0185
     },
     {
       "date": "2024-03-08",
-      "strategy": 1.1636,
+      "strategy": 1.0878,
       "benchmark": 1.106,
-      "drawdown": -0.0309
+      "drawdown": -0.0451
     },
     {
       "date": "2024-03-11",
-      "strategy": 1.1601,
+      "strategy": 1.0814,
       "benchmark": 1.1027,
-      "drawdown": -0.0339
+      "drawdown": -0.0507
     },
     {
       "date": "2024-03-12",
-      "strategy": 1.139,
+      "strategy": 1.0633,
       "benchmark": 1.1132,
-      "drawdown": -0.0515
-    },
-    {
-      "date": "2024-03-13",
-      "strategy": 1.119,
-      "benchmark": 1.114,
-      "drawdown": -0.0681
-    },
-    {
-      "date": "2024-03-14",
-      "strategy": 1.1187,
-      "benchmark": 1.1145,
-      "drawdown": -0.0684
-    },
-    {
-      "date": "2024-03-15",
-      "strategy": 1.1541,
-      "benchmark": 1.1002,
-      "drawdown": -0.0389
-    },
-    {
-      "date": "2024-03-18",
-      "strategy": 1.1778,
-      "benchmark": 1.1113,
-      "drawdown": -0.0192
-    },
-    {
-      "date": "2024-03-19",
-      "strategy": 1.1597,
-      "benchmark": 1.11,
-      "drawdown": -0.0342
-    },
-    {
-      "date": "2024-03-20",
-      "strategy": 1.1458,
-      "benchmark": 1.1059,
-      "drawdown": -0.0458
-    },
-    {
-      "date": "2024-03-21",
-      "strategy": 1.1694,
-      "benchmark": 1.1291,
-      "drawdown": -0.0261
-    },
-    {
-      "date": "2024-03-22",
-      "strategy": 1.209,
-      "benchmark": 1.1307,
-      "drawdown": 0.0
-    },
-    {
-      "date": "2024-03-25",
-      "strategy": 1.2056,
-      "benchmark": 1.1287,
-      "drawdown": -0.0028
-    },
-    {
-      "date": "2024-03-26",
-      "strategy": 1.1784,
-      "benchmark": 1.125,
-      "drawdown": -0.0253
-    },
-    {
-      "date": "2024-03-27",
-      "strategy": 1.1928,
-      "benchmark": 1.1292,
-      "drawdown": -0.0134
-    },
-    {
-      "date": "2024-03-28",
-      "strategy": 1.1844,
-      "benchmark": 1.1262,
-      "drawdown": -0.0204
-    },
-    {
-      "date": "2024-03-29",
-      "strategy": 1.1931,
-      "benchmark": 1.1344,
-      "drawdown": -0.0132
-    },
-    {
-      "date": "2024-04-01",
-      "strategy": 1.1871,
-      "benchmark": 1.1304,
-      "drawdown": -0.0181
-    },
-    {
-      "date": "2024-04-02",
-      "strategy": 1.1797,
-      "benchmark": 1.1441,
-      "drawdown": -0.0242
-    },
-    {
-      "date": "2024-04-03",
-      "strategy": 1.1919,
-      "benchmark": 1.1368,
-      "drawdown": -0.0141
-    },
-    {
-      "date": "2024-04-08",
-      "strategy": 1.235,
-      "benchmark": 1.1413,
-      "drawdown": 0.0
-    },
-    {
-      "date": "2024-04-09",
-      "strategy": 1.224,
-      "benchmark": 1.1625,
-      "drawdown": -0.0089
-    },
-    {
-      "date": "2024-04-10",
-      "strategy": 1.1862,
-      "benchmark": 1.1607,
-      "drawdown": -0.0395
-    },
-    {
-      "date": "2024-04-11",
-      "strategy": 1.1801,
-      "benchmark": 1.1601,
-      "drawdown": -0.0445
-    },
-    {
-      "date": "2024-04-12",
-      "strategy": 1.1723,
-      "benchmark": 1.1591,
-      "drawdown": -0.0508
-    },
-    {
-      "date": "2024-04-15",
-      "strategy": 1.1149,
-      "benchmark": 1.1431,
-      "drawdown": -0.0973
-    },
-    {
-      "date": "2024-04-16",
-      "strategy": 1.0942,
-      "benchmark": 1.1125,
-      "drawdown": -0.114
-    },
-    {
-      "date": "2024-04-17",
-      "strategy": 1.109,
-      "benchmark": 1.1299,
-      "drawdown": -0.1021
-    },
-    {
-      "date": "2024-04-18",
-      "strategy": 1.1366,
-      "benchmark": 1.1348,
-      "drawdown": -0.0797
-    },
-    {
-      "date": "2024-04-19",
-      "strategy": 1.0941,
-      "benchmark": 1.0915,
-      "drawdown": -0.1142
-    },
-    {
-      "date": "2024-04-22",
-      "strategy": 1.0425,
-      "benchmark": 1.0851,
-      "drawdown": -0.1559
-    },
-    {
-      "date": "2024-04-23",
-      "strategy": 1.0625,
-      "benchmark": 1.0956,
-      "drawdown": -0.1397
-    },
-    {
-      "date": "2024-04-24",
-      "strategy": 1.1122,
-      "benchmark": 1.1253,
-      "drawdown": -0.0995
-    },
-    {
-      "date": "2024-04-25",
-      "strategy": 1.0954,
-      "benchmark": 1.11,
-      "drawdown": -0.1131
-    },
-    {
-      "date": "2024-04-26",
-      "strategy": 1.1373,
-      "benchmark": 1.1247,
-      "drawdown": -0.0791
-    },
-    {
-      "date": "2024-04-29",
-      "strategy": 1.1499,
-      "benchmark": 1.1457,
-      "drawdown": -0.069
-    },
-    {
-      "date": "2024-04-30",
-      "strategy": 1.1488,
-      "benchmark": 1.1401,
-      "drawdown": -0.0699
-    },
-    {
-      "date": "2024-05-02",
-      "strategy": 1.1535,
-      "benchmark": 1.1304,
-      "drawdown": -0.066
-    },
-    {
-      "date": "2024-05-03",
-      "strategy": 1.1198,
-      "benchmark": 1.1364,
-      "drawdown": -0.0933
-    },
-    {
-      "date": "2024-05-06",
-      "strategy": 1.1007,
-      "benchmark": 1.1472,
-      "drawdown": -0.1087
-    },
-    {
-      "date": "2024-05-07",
-      "strategy": 1.1049,
-      "benchmark": 1.1545,
-      "drawdown": -0.1054
-    },
-    {
-      "date": "2024-05-08",
-      "strategy": 1.1174,
-      "benchmark": 1.1571,
-      "drawdown": -0.0952
-    },
-    {
-      "date": "2024-05-09",
-      "strategy": 1.1134,
-      "benchmark": 1.1493,
-      "drawdown": -0.0985
-    },
-    {
-      "date": "2024-05-10",
-      "strategy": 1.1153,
-      "benchmark": 1.1576,
-      "drawdown": -0.0969
-    },
-    {
-      "date": "2024-05-13",
-      "strategy": 1.1143,
-      "benchmark": 1.1659,
-      "drawdown": -0.0978
-    },
-    {
-      "date": "2024-05-14",
-      "strategy": 1.1421,
-      "benchmark": 1.1731,
-      "drawdown": -0.0753
-    },
-    {
-      "date": "2024-05-15",
-      "strategy": 1.1499,
-      "benchmark": 1.1821,
-      "drawdown": -0.0689
-    },
-    {
-      "date": "2024-05-16",
-      "strategy": 1.1818,
-      "benchmark": 1.1909,
-      "drawdown": -0.0431
-    },
-    {
-      "date": "2024-05-17",
-      "strategy": 1.1775,
-      "benchmark": 1.1883,
-      "drawdown": -0.0466
-    },
-    {
-      "date": "2024-05-20",
-      "strategy": 1.1709,
-      "benchmark": 1.1891,
-      "drawdown": -0.052
-    },
-    {
-      "date": "2024-05-21",
-      "strategy": 1.1637,
-      "benchmark": 1.1871,
-      "drawdown": -0.0578
-    },
-    {
-      "date": "2024-05-22",
-      "strategy": 1.1577,
-      "benchmark": 1.2047,
-      "drawdown": -0.0626
-    },
-    {
-      "date": "2024-05-23",
-      "strategy": 1.1529,
-      "benchmark": 1.2078,
-      "drawdown": -0.0665
-    },
-    {
-      "date": "2024-05-24",
-      "strategy": 1.173,
-      "benchmark": 1.2055,
-      "drawdown": -0.0503
-    },
-    {
-      "date": "2024-05-27",
-      "strategy": 1.2095,
-      "benchmark": 1.2188,
-      "drawdown": -0.0207
-    },
-    {
-      "date": "2024-05-28",
-      "strategy": 1.2054,
-      "benchmark": 1.2219,
-      "drawdown": -0.024
-    },
-    {
-      "date": "2024-05-29",
-      "strategy": 1.1969,
-      "benchmark": 1.2109,
-      "drawdown": -0.0308
-    },
-    {
-      "date": "2024-05-30",
-      "strategy": 1.1816,
-      "benchmark": 1.1942,
-      "drawdown": -0.0433
-    },
-    {
-      "date": "2024-05-31",
-      "strategy": 1.1355,
-      "benchmark": 1.1836,
-      "drawdown": -0.0806
-    },
-    {
-      "date": "2024-06-03",
-      "strategy": 1.155,
-      "benchmark": 1.2039,
-      "drawdown": -0.0648
-    },
-    {
-      "date": "2024-06-04",
-      "strategy": 1.1472,
-      "benchmark": 1.1938,
-      "drawdown": -0.0711
-    },
-    {
-      "date": "2024-06-05",
-      "strategy": 1.1577,
-      "benchmark": 1.201,
-      "drawdown": -0.0626
-    },
-    {
-      "date": "2024-06-06",
-      "strategy": 1.1755,
-      "benchmark": 1.2243,
-      "drawdown": -0.0482
-    },
-    {
-      "date": "2024-06-07",
-      "strategy": 1.1782,
-      "benchmark": 1.2219,
-      "drawdown": -0.046
-    },
-    {
-      "date": "2024-06-11",
-      "strategy": 1.1518,
-      "benchmark": 1.2181,
-      "drawdown": -0.0674
-    },
-    {
-      "date": "2024-06-12",
-      "strategy": 1.1478,
-      "benchmark": 1.2325,
-      "drawdown": -0.0706
-    },
-    {
-      "date": "2024-06-13",
-      "strategy": 1.172,
-      "benchmark": 1.2472,
-      "drawdown": -0.051
-    },
-    {
-      "date": "2024-06-14",
-      "strategy": 1.1832,
-      "benchmark": 1.258,
-      "drawdown": -0.0419
-    },
-    {
-      "date": "2024-06-17",
-      "strategy": 1.1786,
-      "benchmark": 1.2575,
-      "drawdown": -0.0457
-    },
-    {
-      "date": "2024-06-18",
-      "strategy": 1.1825,
-      "benchmark": 1.2721,
-      "drawdown": -0.0425
-    },
-    {
-      "date": "2024-06-19",
-      "strategy": 1.1887,
-      "benchmark": 1.2974,
-      "drawdown": -0.0375
-    },
-    {
-      "date": "2024-06-20",
-      "strategy": 1.196,
-      "benchmark": 1.3084,
-      "drawdown": -0.0316
-    },
-    {
-      "date": "2024-06-21",
-      "strategy": 1.1918,
-      "benchmark": 1.2998,
-      "drawdown": -0.035
-    },
-    {
-      "date": "2024-06-24",
-      "strategy": 1.1766,
-      "benchmark": 1.2753,
-      "drawdown": -0.0473
-    },
-    {
-      "date": "2024-06-25",
-      "strategy": 1.1819,
-      "benchmark": 1.2787,
-      "drawdown": -0.043
-    },
-    {
-      "date": "2024-06-26",
-      "strategy": 1.1917,
-      "benchmark": 1.2849,
-      "drawdown": -0.0351
-    },
-    {
-      "date": "2024-06-27",
-      "strategy": 1.1949,
-      "benchmark": 1.2804,
-      "drawdown": -0.0325
-    },
-    {
-      "date": "2024-06-28",
-      "strategy": 1.2083,
-      "benchmark": 1.2875,
-      "drawdown": -0.0216
-    },
-    {
-      "date": "2024-07-01",
-      "strategy": 1.1973,
-      "benchmark": 1.2889,
-      "drawdown": -0.0305
-    },
-    {
-      "date": "2024-07-02",
-      "strategy": 1.2073,
-      "benchmark": 1.2789,
-      "drawdown": -0.0225
-    },
-    {
-      "date": "2024-07-03",
-      "strategy": 1.2093,
-      "benchmark": 1.2953,
-      "drawdown": -0.0208
-    },
-    {
-      "date": "2024-07-04",
-      "strategy": 1.2155,
-      "benchmark": 1.3149,
-      "drawdown": -0.0158
-    },
-    {
-      "date": "2024-07-05",
-      "strategy": 1.2183,
-      "benchmark": 1.3168,
-      "drawdown": -0.0136
-    },
-    {
-      "date": "2024-07-08",
-      "strategy": 1.2133,
-      "benchmark": 1.3348,
-      "drawdown": -0.0176
-    },
-    {
-      "date": "2024-07-09",
-      "strategy": 1.2176,
-      "benchmark": 1.336,
-      "drawdown": -0.0141
-    },
-    {
-      "date": "2024-07-10",
-      "strategy": 1.2099,
-      "benchmark": 1.342,
-      "drawdown": -0.0203
-    },
-    {
-      "date": "2024-07-11",
-      "strategy": 1.2141,
-      "benchmark": 1.3634,
-      "drawdown": -0.0169
-    },
-    {
-      "date": "2024-07-12",
-      "strategy": 1.1773,
-      "benchmark": 1.3369,
-      "drawdown": -0.0467
-    },
-    {
-      "date": "2024-07-15",
-      "strategy": 1.1803,
-      "benchmark": 1.3348,
-      "drawdown": -0.0443
-    },
-    {
-      "date": "2024-07-16",
-      "strategy": 1.1749,
-      "benchmark": 1.3414,
-      "drawdown": -0.0487
-    },
-    {
-      "date": "2024-07-17",
-      "strategy": 1.1659,
-      "benchmark": 1.3287,
-      "drawdown": -0.056
-    },
-    {
-      "date": "2024-07-18",
-      "strategy": 1.1433,
-      "benchmark": 1.3079,
-      "drawdown": -0.0743
-    },
-    {
-      "date": "2024-07-19",
-      "strategy": 1.1138,
-      "benchmark": 1.2784,
-      "drawdown": -0.0982
-    },
-    {
-      "date": "2024-07-22",
-      "strategy": 1.071,
-      "benchmark": 1.2441,
-      "drawdown": -0.1328
-    },
-    {
-      "date": "2024-07-23",
-      "strategy": 1.1023,
-      "benchmark": 1.2785,
-      "drawdown": -0.1074
-    },
-    {
-      "date": "2024-07-26",
-      "strategy": 1.0881,
-      "benchmark": 1.2364,
-      "drawdown": -0.1189
-    },
-    {
-      "date": "2024-07-29",
-      "strategy": 1.0606,
-      "benchmark": 1.239,
-      "drawdown": -0.1412
-    },
-    {
-      "date": "2024-07-30",
-      "strategy": 1.0736,
-      "benchmark": 1.2423,
-      "drawdown": -0.1307
-    },
-    {
-      "date": "2024-07-31",
-      "strategy": 1.0881,
-      "benchmark": 1.2409,
-      "drawdown": -0.119
-    },
-    {
-      "date": "2024-08-01",
-      "strategy": 1.1437,
-      "benchmark": 1.2657,
-      "drawdown": -0.074
-    },
-    {
-      "date": "2024-08-02",
-      "strategy": 1.086,
-      "benchmark": 1.2095,
-      "drawdown": -0.1206
-    },
-    {
-      "date": "2024-08-05",
-      "strategy": 0.9977,
-      "benchmark": 1.1085,
-      "drawdown": -0.1922
-    },
-    {
-      "date": "2024-08-06",
-      "strategy": 1.0145,
-      "benchmark": 1.146,
-      "drawdown": -0.1785
-    },
-    {
-      "date": "2024-08-07",
-      "strategy": 1.0662,
-      "benchmark": 1.1904,
-      "drawdown": -0.1367
-    },
-    {
-      "date": "2024-08-08",
-      "strategy": 1.054,
-      "benchmark": 1.1666,
-      "drawdown": -0.1466
-    },
-    {
-      "date": "2024-08-09",
-      "strategy": 1.0661,
-      "benchmark": 1.2001,
-      "drawdown": -0.1368
-    },
-    {
-      "date": "2024-08-12",
-      "strategy": 1.0876,
-      "benchmark": 1.2171,
-      "drawdown": -0.1194
-    },
-    {
-      "date": "2024-08-13",
-      "strategy": 1.0761,
-      "benchmark": 1.2184,
-      "drawdown": -0.1287
-    },
-    {
-      "date": "2024-08-14",
-      "strategy": 1.0609,
-      "benchmark": 1.2313,
-      "drawdown": -0.141
-    },
-    {
-      "date": "2024-08-15",
-      "strategy": 1.0571,
-      "benchmark": 1.2239,
-      "drawdown": -0.144
-    },
-    {
-      "date": "2024-08-16",
-      "strategy": 1.0901,
-      "benchmark": 1.2493,
-      "drawdown": -0.1173
-    },
-    {
-      "date": "2024-08-19",
-      "strategy": 1.0936,
-      "benchmark": 1.2527,
-      "drawdown": -0.1145
-    },
-    {
-      "date": "2024-08-20",
-      "strategy": 1.0942,
-      "benchmark": 1.2538,
-      "drawdown": -0.114
-    },
-    {
-      "date": "2024-08-21",
-      "strategy": 1.0914,
-      "benchmark": 1.2431,
-      "drawdown": -0.1163
-    },
-    {
-      "date": "2024-08-22",
-      "strategy": 1.0924,
-      "benchmark": 1.2381,
-      "drawdown": -0.1155
-    },
-    {
-      "date": "2024-08-23",
-      "strategy": 1.0976,
-      "benchmark": 1.2386,
-      "drawdown": -0.1113
-    },
-    {
-      "date": "2024-08-26",
-      "strategy": 1.0987,
-      "benchmark": 1.2432,
-      "drawdown": -0.1104
-    },
-    {
-      "date": "2024-08-27",
-      "strategy": 1.0926,
-      "benchmark": 1.2401,
-      "drawdown": -0.1154
-    },
-    {
-      "date": "2024-08-28",
-      "strategy": 1.0941,
-      "benchmark": 1.2505,
-      "drawdown": -0.1141
-    },
-    {
-      "date": "2024-08-29",
-      "strategy": 1.0945,
-      "benchmark": 1.2411,
-      "drawdown": -0.1138
-    },
-    {
-      "date": "2024-08-30",
-      "strategy": 1.1084,
-      "benchmark": 1.2448,
-      "drawdown": -0.1025
-    },
-    {
-      "date": "2024-09-02",
-      "strategy": 1.1112,
-      "benchmark": 1.2429,
-      "drawdown": -0.1002
-    },
-    {
-      "date": "2024-09-03",
-      "strategy": 1.1174,
-      "benchmark": 1.2349,
-      "drawdown": -0.0952
-    },
-    {
-      "date": "2024-09-04",
-      "strategy": 1.122,
-      "benchmark": 1.1791,
-      "drawdown": -0.0916
-    },
-    {
-      "date": "2024-09-05",
-      "strategy": 1.1399,
-      "benchmark": 1.1844,
-      "drawdown": -0.077
-    },
-    {
-      "date": "2024-09-06",
-      "strategy": 1.1498,
-      "benchmark": 1.1982,
-      "drawdown": -0.069
-    },
-    {
-      "date": "2024-09-09",
-      "strategy": 1.1348,
-      "benchmark": 1.1819,
-      "drawdown": -0.0811
-    },
-    {
-      "date": "2024-09-10",
-      "strategy": 1.1253,
-      "benchmark": 1.1775,
-      "drawdown": -0.0889
-    },
-    {
-      "date": "2024-09-11",
-      "strategy": 1.1365,
-      "benchmark": 1.1756,
-      "drawdown": -0.0798
-    },
-    {
-      "date": "2024-09-12",
-      "strategy": 1.144,
-      "benchmark": 1.2104,
-      "drawdown": -0.0737
-    },
-    {
-      "date": "2024-09-13",
-      "strategy": 1.1483,
-      "benchmark": 1.2163,
-      "drawdown": -0.0702
-    },
-    {
-      "date": "2024-09-16",
-      "strategy": 1.1453,
-      "benchmark": 1.2214,
-      "drawdown": -0.0727
-    },
-    {
-      "date": "2024-09-18",
-      "strategy": 1.1381,
-      "benchmark": 1.2118,
-      "drawdown": -0.0785
-    },
-    {
-      "date": "2024-09-19",
-      "strategy": 1.1476,
-      "benchmark": 1.2322,
-      "drawdown": -0.0708
-    },
-    {
-      "date": "2024-09-20",
-      "strategy": 1.1483,
-      "benchmark": 1.2387,
-      "drawdown": -0.0702
-    },
-    {
-      "date": "2024-09-23",
-      "strategy": 1.1659,
-      "benchmark": 1.2457,
-      "drawdown": -0.056
-    },
-    {
-      "date": "2024-09-24",
-      "strategy": 1.1788,
-      "benchmark": 1.2539,
-      "drawdown": -0.0455
-    },
-    {
-      "date": "2024-09-25",
-      "strategy": 1.1962,
-      "benchmark": 1.2723,
-      "drawdown": -0.0315
-    },
-    {
-      "date": "2024-09-26",
-      "strategy": 1.1814,
-      "benchmark": 1.2778,
-      "drawdown": -0.0435
-    },
-    {
-      "date": "2024-09-27",
-      "strategy": 1.1815,
-      "benchmark": 1.2758,
-      "drawdown": -0.0434
-    },
-    {
-      "date": "2024-09-30",
-      "strategy": 1.1519,
-      "benchmark": 1.2423,
-      "drawdown": -0.0673
-    },
-    {
-      "date": "2024-10-01",
-      "strategy": 1.1539,
-      "benchmark": 1.2516,
-      "drawdown": -0.0657
-    },
-    {
-      "date": "2024-10-04",
-      "strategy": 1.1277,
-      "benchmark": 1.2467,
-      "drawdown": -0.0869
-    },
-    {
-      "date": "2024-10-07",
-      "strategy": 1.1246,
-      "benchmark": 1.269,
-      "drawdown": -0.0894
-    },
-    {
-      "date": "2024-10-08",
-      "strategy": 1.1236,
-      "benchmark": 1.2639,
-      "drawdown": -0.0902
-    },
-    {
-      "date": "2024-10-09",
-      "strategy": 1.116,
-      "benchmark": 1.2666,
-      "drawdown": -0.0964
-    },
-    {
-      "date": "2024-10-11",
-      "strategy": 1.1271,
-      "benchmark": 1.2802,
-      "drawdown": -0.0874
-    },
-    {
-      "date": "2024-10-14",
-      "strategy": 1.1351,
-      "benchmark": 1.2843,
-      "drawdown": -0.0809
-    },
-    {
-      "date": "2024-10-15",
-      "strategy": 1.1347,
-      "benchmark": 1.302,
-      "drawdown": -0.0813
-    },
-    {
-      "date": "2024-10-16",
-      "strategy": 1.1297,
-      "benchmark": 1.2863,
-      "drawdown": -0.0853
-    },
-    {
-      "date": "2024-10-17",
-      "strategy": 1.1316,
-      "benchmark": 1.2887,
-      "drawdown": -0.0837
-    },
-    {
-      "date": "2024-10-18",
-      "strategy": 1.1277,
-      "benchmark": 1.3129,
-      "drawdown": -0.0869
-    },
-    {
-      "date": "2024-10-21",
-      "strategy": 1.1504,
-      "benchmark": 1.316,
-      "drawdown": -0.0686
-    },
-    {
-      "date": "2024-10-22",
-      "strategy": 1.1615,
-      "benchmark": 1.3156,
-      "drawdown": -0.0595
-    },
-    {
-      "date": "2024-10-23",
-      "strategy": 1.1497,
-      "benchmark": 1.3044,
-      "drawdown": -0.0691
-    },
-    {
-      "date": "2024-10-24",
-      "strategy": 1.14,
-      "benchmark": 1.2964,
-      "drawdown": -0.0769
-    },
-    {
-      "date": "2024-10-25",
-      "strategy": 1.1305,
-      "benchmark": 1.3051,
-      "drawdown": -0.0847
-    },
-    {
-      "date": "2024-10-28",
-      "strategy": 1.128,
-      "benchmark": 1.2967,
-      "drawdown": -0.0867
-    },
-    {
-      "date": "2024-10-29",
-      "strategy": 1.1146,
-      "benchmark": 1.2816,
-      "drawdown": -0.0975
-    },
-    {
-      "date": "2024-10-30",
-      "strategy": 1.1323,
-      "benchmark": 1.2756,
-      "drawdown": -0.0831
-    },
-    {
-      "date": "2024-11-01",
-      "strategy": 1.1256,
-      "benchmark": 1.2734,
-      "drawdown": -0.0886
-    },
-    {
-      "date": "2024-11-04",
-      "strategy": 1.1491,
-      "benchmark": 1.2837,
-      "drawdown": -0.0696
-    },
-    {
-      "date": "2024-11-05",
-      "strategy": 1.149,
-      "benchmark": 1.2916,
-      "drawdown": -0.0696
-    },
-    {
-      "date": "2024-11-06",
-      "strategy": 1.1489,
-      "benchmark": 1.2978,
-      "drawdown": -0.0697
-    },
-    {
-      "date": "2024-11-07",
-      "strategy": 1.1528,
-      "benchmark": 1.3085,
       "drawdown": -0.0666
     },
     {
-      "date": "2024-11-08",
-      "strategy": 1.1404,
-      "benchmark": 1.3166,
-      "drawdown": -0.0766
+      "date": "2024-03-13",
+      "strategy": 1.0195,
+      "benchmark": 1.114,
+      "drawdown": -0.1051
     },
     {
-      "date": "2024-11-11",
-      "strategy": 1.1412,
-      "benchmark": 1.3153,
-      "drawdown": -0.0759
+      "date": "2024-03-14",
+      "strategy": 1.0026,
+      "benchmark": 1.1145,
+      "drawdown": -0.1198
     },
     {
-      "date": "2024-11-12",
-      "strategy": 1.114,
-      "benchmark": 1.2846,
-      "drawdown": -0.098
+      "date": "2024-03-15",
+      "strategy": 1.0146,
+      "benchmark": 1.1002,
+      "drawdown": -0.1093
     },
     {
-      "date": "2024-11-13",
-      "strategy": 1.1135,
-      "benchmark": 1.2779,
-      "drawdown": -0.0984
+      "date": "2024-03-18",
+      "strategy": 1.0227,
+      "benchmark": 1.1113,
+      "drawdown": -0.1022
     },
     {
-      "date": "2024-11-14",
-      "strategy": 1.0992,
-      "benchmark": 1.2698,
-      "drawdown": -0.11
-    },
-    {
-      "date": "2024-11-15",
-      "strategy": 1.0806,
-      "benchmark": 1.2713,
-      "drawdown": -0.125
-    },
-    {
-      "date": "2024-11-18",
-      "strategy": 1.0627,
-      "benchmark": 1.2603,
-      "drawdown": -0.1396
-    },
-    {
-      "date": "2024-11-19",
-      "strategy": 1.0727,
-      "benchmark": 1.2772,
-      "drawdown": -0.1314
-    },
-    {
-      "date": "2024-11-20",
-      "strategy": 1.0624,
-      "benchmark": 1.2682,
-      "drawdown": -0.1398
-    },
-    {
-      "date": "2024-11-21",
-      "strategy": 1.0777,
-      "benchmark": 1.2608,
-      "drawdown": -0.1274
-    },
-    {
-      "date": "2024-11-22",
-      "strategy": 1.0728,
-      "benchmark": 1.2803,
-      "drawdown": -0.1314
-    },
-    {
-      "date": "2024-11-25",
-      "strategy": 1.0734,
-      "benchmark": 1.2828,
-      "drawdown": -0.1308
-    },
-    {
-      "date": "2024-11-26",
-      "strategy": 1.0764,
-      "benchmark": 1.2677,
-      "drawdown": -0.1284
-    },
-    {
-      "date": "2024-11-27",
-      "strategy": 1.0401,
-      "benchmark": 1.2485,
-      "drawdown": -0.1579
-    },
-    {
-      "date": "2024-11-28",
-      "strategy": 1.0387,
-      "benchmark": 1.2465,
-      "drawdown": -0.159
-    },
-    {
-      "date": "2024-11-29",
-      "strategy": 1.0431,
-      "benchmark": 1.2444,
-      "drawdown": -0.1554
-    },
-    {
-      "date": "2024-12-02",
-      "strategy": 1.0699,
-      "benchmark": 1.271,
-      "drawdown": -0.1337
-    },
-    {
-      "date": "2024-12-03",
-      "strategy": 1.0854,
-      "benchmark": 1.2872,
-      "drawdown": -0.1211
-    },
-    {
-      "date": "2024-12-04",
-      "strategy": 1.0899,
-      "benchmark": 1.2999,
-      "drawdown": -0.1175
-    },
-    {
-      "date": "2024-12-05",
-      "strategy": 1.0875,
-      "benchmark": 1.3006,
-      "drawdown": -0.1194
-    },
-    {
-      "date": "2024-12-06",
-      "strategy": 1.0996,
-      "benchmark": 1.2965,
-      "drawdown": -0.1097
-    },
-    {
-      "date": "2024-12-09",
-      "strategy": 1.12,
-      "benchmark": 1.3009,
-      "drawdown": -0.0932
-    },
-    {
-      "date": "2024-12-10",
-      "strategy": 1.108,
-      "benchmark": 1.2927,
-      "drawdown": -0.1029
-    },
-    {
-      "date": "2024-12-11",
-      "strategy": 1.1143,
-      "benchmark": 1.2803,
-      "drawdown": -0.0978
-    },
-    {
-      "date": "2024-12-12",
-      "strategy": 1.1171,
-      "benchmark": 1.2883,
-      "drawdown": -0.0955
-    },
-    {
-      "date": "2024-12-13",
-      "strategy": 1.1246,
-      "benchmark": 1.2868,
-      "drawdown": -0.0895
-    },
-    {
-      "date": "2024-12-16",
-      "strategy": 1.1094,
-      "benchmark": 1.2879,
-      "drawdown": -0.1017
-    },
-    {
-      "date": "2024-12-17",
-      "strategy": 1.1105,
-      "benchmark": 1.2867,
-      "drawdown": -0.1009
-    },
-    {
-      "date": "2024-12-18",
-      "strategy": 1.1338,
-      "benchmark": 1.2951,
-      "drawdown": -0.082
-    },
-    {
-      "date": "2024-12-19",
-      "strategy": 1.1227,
-      "benchmark": 1.2819,
-      "drawdown": -0.091
-    },
-    {
-      "date": "2024-12-20",
-      "strategy": 1.1116,
-      "benchmark": 1.2583,
-      "drawdown": -0.0999
-    },
-    {
-      "date": "2024-12-23",
-      "strategy": 1.1333,
-      "benchmark": 1.2915,
-      "drawdown": -0.0824
-    },
-    {
-      "date": "2024-12-24",
-      "strategy": 1.1307,
-      "benchmark": 1.2924,
-      "drawdown": -0.0844
-    },
-    {
-      "date": "2024-12-25",
-      "strategy": 1.132,
-      "benchmark": 1.298,
-      "drawdown": -0.0834
-    },
-    {
-      "date": "2024-12-26",
-      "strategy": 1.1432,
-      "benchmark": 1.2995,
-      "drawdown": -0.0744
-    },
-    {
-      "date": "2024-12-27",
-      "strategy": 1.1522,
-      "benchmark": 1.3011,
-      "drawdown": -0.0671
-    },
-    {
-      "date": "2024-12-30",
-      "strategy": 1.1476,
-      "benchmark": 1.2963,
-      "drawdown": -0.0708
-    },
-    {
-      "date": "2024-12-31",
-      "strategy": 1.1445,
-      "benchmark": 1.2876,
-      "drawdown": -0.0733
-    },
-    {
-      "date": "2025-01-02",
-      "strategy": 1.1308,
-      "benchmark": 1.2763,
-      "drawdown": -0.0844
-    },
-    {
-      "date": "2025-01-03",
-      "strategy": 1.1389,
-      "benchmark": 1.2805,
-      "drawdown": -0.0778
-    },
-    {
-      "date": "2025-01-06",
-      "strategy": 1.1688,
-      "benchmark": 1.3163,
-      "drawdown": -0.0536
-    },
-    {
-      "date": "2025-01-07",
-      "strategy": 1.1788,
-      "benchmark": 1.3221,
-      "drawdown": -0.0455
-    },
-    {
-      "date": "2025-01-08",
-      "strategy": 1.164,
-      "benchmark": 1.3084,
-      "drawdown": -0.0575
-    },
-    {
-      "date": "2025-01-09",
-      "strategy": 1.138,
-      "benchmark": 1.2902,
-      "drawdown": -0.0786
-    },
-    {
-      "date": "2025-01-10",
-      "strategy": 1.1324,
-      "benchmark": 1.2863,
-      "drawdown": -0.0831
-    },
-    {
-      "date": "2025-01-13",
-      "strategy": 1.1041,
-      "benchmark": 1.2571,
-      "drawdown": -0.106
-    },
-    {
-      "date": "2025-01-14",
-      "strategy": 1.1091,
-      "benchmark": 1.2743,
-      "drawdown": -0.102
-    },
-    {
-      "date": "2025-01-15",
-      "strategy": 1.0762,
-      "benchmark": 1.2585,
-      "drawdown": -0.1286
-    },
-    {
-      "date": "2025-01-16",
-      "strategy": 1.0683,
-      "benchmark": 1.2871,
-      "drawdown": -0.135
-    },
-    {
-      "date": "2025-01-17",
-      "strategy": 1.0705,
-      "benchmark": 1.2939,
-      "drawdown": -0.1332
-    },
-    {
-      "date": "2025-01-20",
-      "strategy": 1.0776,
-      "benchmark": 1.3006,
-      "drawdown": -0.1274
-    },
-    {
-      "date": "2025-01-21",
-      "strategy": 1.0813,
-      "benchmark": 1.3024,
-      "drawdown": -0.1245
-    },
-    {
-      "date": "2025-01-22",
-      "strategy": 1.0973,
-      "benchmark": 1.315,
-      "drawdown": -0.1115
-    },
-    {
-      "date": "2025-02-03",
-      "strategy": 1.1021,
-      "benchmark": 1.2686,
-      "drawdown": -0.1076
-    },
-    {
-      "date": "2025-02-04",
-      "strategy": 1.1128,
-      "benchmark": 1.2741,
-      "drawdown": -0.099
-    },
-    {
-      "date": "2025-02-05",
-      "strategy": 1.1479,
-      "benchmark": 1.2947,
-      "drawdown": -0.0706
-    },
-    {
-      "date": "2025-02-06",
-      "strategy": 1.1653,
-      "benchmark": 1.3034,
-      "drawdown": -0.0564
-    },
-    {
-      "date": "2025-02-07",
-      "strategy": 1.1953,
-      "benchmark": 1.3124,
-      "drawdown": -0.0322
-    },
-    {
-      "date": "2025-02-10",
-      "strategy": 1.1832,
-      "benchmark": 1.2998,
-      "drawdown": -0.042
-    },
-    {
-      "date": "2025-02-11",
-      "strategy": 1.1877,
-      "benchmark": 1.3071,
-      "drawdown": -0.0383
-    },
-    {
-      "date": "2025-02-12",
-      "strategy": 1.1818,
-      "benchmark": 1.3019,
-      "drawdown": -0.0431
-    },
-    {
-      "date": "2025-02-13",
-      "strategy": 1.191,
-      "benchmark": 1.308,
-      "drawdown": -0.0357
-    },
-    {
-      "date": "2025-02-14",
-      "strategy": 1.1775,
-      "benchmark": 1.2942,
-      "drawdown": -0.0466
-    },
-    {
-      "date": "2025-02-17",
-      "strategy": 1.187,
-      "benchmark": 1.3139,
-      "drawdown": -0.0389
-    },
-    {
-      "date": "2025-02-18",
-      "strategy": 1.1903,
-      "benchmark": 1.3229,
-      "drawdown": -0.0362
-    },
-    {
-      "date": "2025-02-19",
-      "strategy": 1.1845,
-      "benchmark": 1.3194,
-      "drawdown": -0.0409
-    },
-    {
-      "date": "2025-02-20",
-      "strategy": 1.1931,
-      "benchmark": 1.3129,
-      "drawdown": -0.0339
-    },
-    {
-      "date": "2025-02-21",
-      "strategy": 1.1989,
-      "benchmark": 1.3265,
-      "drawdown": -0.0293
-    },
-    {
-      "date": "2025-02-24",
-      "strategy": 1.2121,
-      "benchmark": 1.3173,
-      "drawdown": -0.0186
-    },
-    {
-      "date": "2025-02-25",
-      "strategy": 1.2001,
-      "benchmark": 1.3016,
-      "drawdown": -0.0283
-    },
-    {
-      "date": "2025-02-26",
-      "strategy": 1.2088,
-      "benchmark": 1.3082,
-      "drawdown": -0.0212
-    },
-    {
-      "date": "2025-02-27",
-      "strategy": 1.1851,
-      "benchmark": 1.2886,
-      "drawdown": -0.0404
-    },
-    {
-      "date": "2025-03-03",
-      "strategy": 1.1702,
-      "benchmark": 1.272,
-      "drawdown": -0.0525
-    },
-    {
-      "date": "2025-03-04",
-      "strategy": 1.1837,
-      "benchmark": 1.2631,
-      "drawdown": -0.0416
-    },
-    {
-      "date": "2025-03-05",
-      "strategy": 1.1942,
-      "benchmark": 1.2785,
-      "drawdown": -0.0331
-    },
-    {
-      "date": "2025-03-06",
-      "strategy": 1.1917,
-      "benchmark": 1.2698,
-      "drawdown": -0.0351
-    },
-    {
-      "date": "2025-03-07",
-      "strategy": 1.1867,
-      "benchmark": 1.262,
-      "drawdown": -0.0391
-    },
-    {
-      "date": "2025-03-10",
-      "strategy": 1.1698,
-      "benchmark": 1.2554,
-      "drawdown": -0.0528
-    },
-    {
-      "date": "2025-03-11",
-      "strategy": 1.1735,
-      "benchmark": 1.2337,
-      "drawdown": -0.0498
-    },
-    {
-      "date": "2025-03-12",
-      "strategy": 1.1784,
-      "benchmark": 1.2453,
-      "drawdown": -0.0458
-    },
-    {
-      "date": "2025-03-13",
-      "strategy": 1.1744,
-      "benchmark": 1.2276,
-      "drawdown": -0.0491
-    },
-    {
-      "date": "2025-03-14",
-      "strategy": 1.1745,
-      "benchmark": 1.228,
-      "drawdown": -0.049
-    },
-    {
-      "date": "2025-03-17",
-      "strategy": 1.183,
-      "benchmark": 1.2364,
-      "drawdown": -0.0421
-    },
-    {
-      "date": "2025-03-18",
-      "strategy": 1.1925,
-      "benchmark": 1.245,
-      "drawdown": -0.0344
-    },
-    {
-      "date": "2025-03-19",
-      "strategy": 1.1864,
-      "benchmark": 1.2276,
-      "drawdown": -0.0394
-    },
-    {
-      "date": "2025-03-20",
-      "strategy": 1.2,
-      "benchmark": 1.2509,
-      "drawdown": -0.0283
-    },
-    {
-      "date": "2025-03-21",
-      "strategy": 1.1961,
-      "benchmark": 1.2415,
-      "drawdown": -0.0316
-    },
-    {
-      "date": "2025-03-24",
-      "strategy": 1.1998,
-      "benchmark": 1.2357,
-      "drawdown": -0.0286
-    },
-    {
-      "date": "2025-03-25",
-      "strategy": 1.1929,
-      "benchmark": 1.245,
-      "drawdown": -0.0341
-    },
-    {
-      "date": "2025-03-26",
-      "strategy": 1.1932,
-      "benchmark": 1.2443,
-      "drawdown": -0.0338
-    },
-    {
-      "date": "2025-03-27",
-      "strategy": 1.1701,
-      "benchmark": 1.2271,
-      "drawdown": -0.0526
-    },
-    {
-      "date": "2025-03-28",
-      "strategy": 1.1541,
-      "benchmark": 1.2076,
-      "drawdown": -0.0655
-    },
-    {
-      "date": "2025-03-31",
-      "strategy": 1.0991,
-      "benchmark": 1.1569,
-      "drawdown": -0.11
-    },
-    {
-      "date": "2025-04-01",
-      "strategy": 1.1207,
-      "benchmark": 1.1895,
-      "drawdown": -0.0926
-    },
-    {
-      "date": "2025-04-02",
-      "strategy": 1.1246,
-      "benchmark": 1.1905,
-      "drawdown": -0.0894
-    },
-    {
-      "date": "2025-04-07",
-      "strategy": 1.0135,
-      "benchmark": 1.0751,
-      "drawdown": -0.1794
-    },
-    {
-      "date": "2025-04-08",
-      "strategy": 0.9575,
-      "benchmark": 1.0319,
-      "drawdown": -0.2247
-    },
-    {
-      "date": "2025-04-09",
-      "strategy": 0.9023,
-      "benchmark": 0.9722,
-      "drawdown": -0.2694
-    },
-    {
-      "date": "2025-04-10",
-      "strategy": 0.8996,
-      "benchmark": 1.0621,
-      "drawdown": -0.2716
-    },
-    {
-      "date": "2025-04-11",
-      "strategy": 0.969,
-      "benchmark": 1.0916,
-      "drawdown": -0.2154
-    },
-    {
-      "date": "2025-04-14",
-      "strategy": 0.9992,
-      "benchmark": 1.0908,
-      "drawdown": -0.1909
-    },
-    {
-      "date": "2025-04-15",
-      "strategy": 1.0428,
+      "date": "2024-03-19",
+      "strategy": 1.0079,
       "benchmark": 1.11,
-      "drawdown": -0.1557
+      "drawdown": -0.1152
     },
     {
-      "date": "2025-04-16",
-      "strategy": 1.0039,
-      "benchmark": 1.0882,
-      "drawdown": -0.1872
+      "date": "2024-03-20",
+      "strategy": 0.9957,
+      "benchmark": 1.1059,
+      "drawdown": -0.1259
     },
     {
-      "date": "2025-04-17",
-      "strategy": 1.0084,
-      "benchmark": 1.081,
-      "drawdown": -0.1835
+      "date": "2024-03-21",
+      "strategy": 1.0163,
+      "benchmark": 1.1291,
+      "drawdown": -0.1078
     },
     {
-      "date": "2025-04-18",
-      "strategy": 1.0099,
-      "benchmark": 1.0842,
-      "drawdown": -0.1823
+      "date": "2024-03-22",
+      "strategy": 1.0507,
+      "benchmark": 1.1307,
+      "drawdown": -0.0776
     },
     {
-      "date": "2025-04-21",
-      "strategy": 0.9876,
-      "benchmark": 1.068,
-      "drawdown": -0.2004
+      "date": "2024-03-25",
+      "strategy": 1.0477,
+      "benchmark": 1.1287,
+      "drawdown": -0.0803
     },
     {
-      "date": "2025-04-22",
-      "strategy": 0.9605,
-      "benchmark": 1.0505,
-      "drawdown": -0.2223
+      "date": "2024-03-26",
+      "strategy": 1.0241,
+      "benchmark": 1.125,
+      "drawdown": -0.101
     },
     {
-      "date": "2025-04-23",
-      "strategy": 1.0072,
-      "benchmark": 1.0978,
-      "drawdown": -0.1845
+      "date": "2024-03-27",
+      "strategy": 1.0366,
+      "benchmark": 1.1292,
+      "drawdown": -0.09
     },
     {
-      "date": "2025-04-24",
-      "strategy": 0.9953,
-      "benchmark": 1.0888,
-      "drawdown": -0.1941
+      "date": "2024-03-28",
+      "strategy": 1.0293,
+      "benchmark": 1.1262,
+      "drawdown": -0.0964
     },
     {
-      "date": "2025-04-25",
-      "strategy": 1.017,
-      "benchmark": 1.1109,
-      "drawdown": -0.1765
+      "date": "2024-03-29",
+      "strategy": 1.0368,
+      "benchmark": 1.1344,
+      "drawdown": -0.0898
     },
     {
-      "date": "2025-04-28",
-      "strategy": 1.031,
-      "benchmark": 1.1199,
-      "drawdown": -0.1652
+      "date": "2024-04-01",
+      "strategy": 1.0317,
+      "benchmark": 1.1304,
+      "drawdown": -0.0943
     },
     {
-      "date": "2025-04-29",
+      "date": "2024-04-02",
+      "strategy": 1.0154,
+      "benchmark": 1.1441,
+      "drawdown": -0.1086
+    },
+    {
+      "date": "2024-04-03",
+      "strategy": 1.0306,
+      "benchmark": 1.1368,
+      "drawdown": -0.0953
+    },
+    {
+      "date": "2024-04-08",
+      "strategy": 1.0623,
+      "benchmark": 1.1413,
+      "drawdown": -0.0674
+    },
+    {
+      "date": "2024-04-09",
+      "strategy": 1.0586,
+      "benchmark": 1.1625,
+      "drawdown": -0.0707
+    },
+    {
+      "date": "2024-04-10",
+      "strategy": 1.0273,
+      "benchmark": 1.1607,
+      "drawdown": -0.0982
+    },
+    {
+      "date": "2024-04-11",
+      "strategy": 1.0325,
+      "benchmark": 1.1601,
+      "drawdown": -0.0936
+    },
+    {
+      "date": "2024-04-12",
       "strategy": 1.0429,
-      "benchmark": 1.131,
-      "drawdown": -0.1555
+      "benchmark": 1.1591,
+      "drawdown": -0.0845
     },
     {
-      "date": "2025-04-30",
-      "strategy": 1.0622,
-      "benchmark": 1.1311,
-      "drawdown": -0.14
+      "date": "2024-04-15",
+      "strategy": 0.9983,
+      "benchmark": 1.1431,
+      "drawdown": -0.1236
     },
     {
-      "date": "2025-05-02",
-      "strategy": 1.0757,
-      "benchmark": 1.162,
-      "drawdown": -0.129
+      "date": "2024-04-16",
+      "strategy": 0.9765,
+      "benchmark": 1.1125,
+      "drawdown": -0.1427
     },
     {
-      "date": "2025-05-05",
-      "strategy": 1.0648,
-      "benchmark": 1.1478,
-      "drawdown": -0.1378
+      "date": "2024-04-17",
+      "strategy": 0.9961,
+      "benchmark": 1.1299,
+      "drawdown": -0.1255
     },
     {
-      "date": "2025-05-06",
-      "strategy": 1.067,
+      "date": "2024-04-18",
+      "strategy": 1.0341,
+      "benchmark": 1.1348,
+      "drawdown": -0.0922
+    },
+    {
+      "date": "2024-04-19",
+      "strategy": 0.9867,
+      "benchmark": 1.0915,
+      "drawdown": -0.1338
+    },
+    {
+      "date": "2024-04-22",
+      "strategy": 0.9272,
+      "benchmark": 1.0851,
+      "drawdown": -0.1861
+    },
+    {
+      "date": "2024-04-23",
+      "strategy": 0.9493,
+      "benchmark": 1.0956,
+      "drawdown": -0.1667
+    },
+    {
+      "date": "2024-04-24",
+      "strategy": 0.9999,
+      "benchmark": 1.1253,
+      "drawdown": -0.1223
+    },
+    {
+      "date": "2024-04-25",
+      "strategy": 0.9848,
+      "benchmark": 1.11,
+      "drawdown": -0.1355
+    },
+    {
+      "date": "2024-04-26",
+      "strategy": 1.0225,
+      "benchmark": 1.1247,
+      "drawdown": -0.1024
+    },
+    {
+      "date": "2024-04-29",
+      "strategy": 1.0338,
+      "benchmark": 1.1457,
+      "drawdown": -0.0925
+    },
+    {
+      "date": "2024-04-30",
+      "strategy": 1.0328,
+      "benchmark": 1.1401,
+      "drawdown": -0.0934
+    },
+    {
+      "date": "2024-05-02",
+      "strategy": 1.037,
+      "benchmark": 1.1304,
+      "drawdown": -0.0896
+    },
+    {
+      "date": "2024-05-03",
+      "strategy": 0.9982,
+      "benchmark": 1.1364,
+      "drawdown": -0.1237
+    },
+    {
+      "date": "2024-05-06",
+      "strategy": 0.9877,
       "benchmark": 1.1472,
-      "drawdown": -0.1361
+      "drawdown": -0.133
     },
     {
-      "date": "2025-05-07",
-      "strategy": 1.0629,
-      "benchmark": 1.1485,
-      "drawdown": -0.1394
+      "date": "2024-05-07",
+      "strategy": 0.9786,
+      "benchmark": 1.1545,
+      "drawdown": -0.1409
     },
     {
-      "date": "2025-05-08",
-      "strategy": 1.0659,
-      "benchmark": 1.1483,
-      "drawdown": -0.1369
+      "date": "2024-05-08",
+      "strategy": 0.9904,
+      "benchmark": 1.1571,
+      "drawdown": -0.1306
     },
     {
-      "date": "2025-05-09",
-      "strategy": 1.0745,
-      "benchmark": 1.1691,
-      "drawdown": -0.13
+      "date": "2024-05-09",
+      "strategy": 0.9753,
+      "benchmark": 1.1493,
+      "drawdown": -0.1438
     },
     {
-      "date": "2025-05-12",
-      "strategy": 1.0887,
-      "benchmark": 1.1811,
-      "drawdown": -0.1185
+      "date": "2024-05-10",
+      "strategy": 0.977,
+      "benchmark": 1.1576,
+      "drawdown": -0.1423
     },
     {
-      "date": "2025-05-13",
-      "strategy": 1.1004,
-      "benchmark": 1.1923,
-      "drawdown": -0.109
+      "date": "2024-05-13",
+      "strategy": 0.9761,
+      "benchmark": 1.1659,
+      "drawdown": -0.1431
     },
     {
-      "date": "2025-05-14",
-      "strategy": 1.1147,
-      "benchmark": 1.2176,
-      "drawdown": -0.0974
+      "date": "2024-05-14",
+      "strategy": 1.0005,
+      "benchmark": 1.1731,
+      "drawdown": -0.1217
     },
     {
-      "date": "2025-05-15",
-      "strategy": 1.1164,
-      "benchmark": 1.2147,
-      "drawdown": -0.096
+      "date": "2024-05-15",
+      "strategy": 1.0073,
+      "benchmark": 1.1821,
+      "drawdown": -0.1157
     },
     {
-      "date": "2025-05-16",
-      "strategy": 1.1203,
-      "benchmark": 1.221,
-      "drawdown": -0.0929
+      "date": "2024-05-16",
+      "strategy": 1.0353,
+      "benchmark": 1.1909,
+      "drawdown": -0.0912
     },
     {
-      "date": "2025-05-19",
-      "strategy": 1.1064,
-      "benchmark": 1.2032,
-      "drawdown": -0.1042
+      "date": "2024-05-17",
+      "strategy": 1.0424,
+      "benchmark": 1.1883,
+      "drawdown": -0.0849
     },
     {
-      "date": "2025-05-20",
-      "strategy": 1.1101,
-      "benchmark": 1.2033,
-      "drawdown": -0.1012
+      "date": "2024-05-20",
+      "strategy": 1.0321,
+      "benchmark": 1.1891,
+      "drawdown": -0.0939
     },
     {
-      "date": "2025-05-21",
-      "strategy": 1.1374,
+      "date": "2024-05-21",
+      "strategy": 1.0259,
+      "benchmark": 1.1871,
+      "drawdown": -0.0994
+    },
+    {
+      "date": "2024-05-22",
+      "strategy": 1.021,
+      "benchmark": 1.2047,
+      "drawdown": -0.1037
+    },
+    {
+      "date": "2024-05-23",
+      "strategy": 1.0147,
+      "benchmark": 1.2078,
+      "drawdown": -0.1092
+    },
+    {
+      "date": "2024-05-24",
+      "strategy": 1.029,
+      "benchmark": 1.2055,
+      "drawdown": -0.0967
+    },
+    {
+      "date": "2024-05-27",
+      "strategy": 1.0532,
       "benchmark": 1.2188,
-      "drawdown": -0.0791
+      "drawdown": -0.0754
     },
     {
-      "date": "2025-05-22",
-      "strategy": 1.1321,
-      "benchmark": 1.2114,
-      "drawdown": -0.0834
+      "date": "2024-05-28",
+      "strategy": 1.0537,
+      "benchmark": 1.2219,
+      "drawdown": -0.075
     },
     {
-      "date": "2025-05-23",
-      "strategy": 1.1199,
-      "benchmark": 1.2103,
-      "drawdown": -0.0932
+      "date": "2024-05-29",
+      "strategy": 1.046,
+      "benchmark": 1.2109,
+      "drawdown": -0.0818
     },
     {
-      "date": "2025-05-26",
-      "strategy": 1.1143,
+      "date": "2024-05-30",
+      "strategy": 1.0393,
+      "benchmark": 1.1942,
+      "drawdown": -0.0877
+    },
+    {
+      "date": "2024-05-31",
+      "strategy": 1.004,
+      "benchmark": 1.1836,
+      "drawdown": -0.1186
+    },
+    {
+      "date": "2024-06-03",
+      "strategy": 1.0244,
       "benchmark": 1.2039,
-      "drawdown": -0.0978
+      "drawdown": -0.1008
     },
     {
-      "date": "2025-05-27",
-      "strategy": 1.0986,
-      "benchmark": 1.1927,
-      "drawdown": -0.1104
+      "date": "2024-06-04",
+      "strategy": 1.0232,
+      "benchmark": 1.1938,
+      "drawdown": -0.1018
     },
     {
-      "date": "2025-05-28",
-      "strategy": 1.1073,
-      "benchmark": 1.1939,
-      "drawdown": -0.1034
+      "date": "2024-06-05",
+      "strategy": 1.0335,
+      "benchmark": 1.201,
+      "drawdown": -0.0927
     },
     {
-      "date": "2025-05-29",
-      "strategy": 1.1137,
-      "benchmark": 1.1933,
-      "drawdown": -0.0983
+      "date": "2024-06-06",
+      "strategy": 1.0447,
+      "benchmark": 1.2243,
+      "drawdown": -0.0829
     },
     {
-      "date": "2025-06-02",
-      "strategy": 1.0896,
-      "benchmark": 1.174,
-      "drawdown": -0.1177
-    },
-    {
-      "date": "2025-06-03",
-      "strategy": 1.1041,
-      "benchmark": 1.181,
-      "drawdown": -0.106
-    },
-    {
-      "date": "2025-06-04",
-      "strategy": 1.1219,
-      "benchmark": 1.2084,
-      "drawdown": -0.0916
-    },
-    {
-      "date": "2025-06-05",
-      "strategy": 1.1303,
-      "benchmark": 1.2116,
+      "date": "2024-06-07",
+      "strategy": 1.0426,
+      "benchmark": 1.2219,
       "drawdown": -0.0848
     },
     {
-      "date": "2025-06-06",
-      "strategy": 1.1276,
-      "benchmark": 1.2108,
-      "drawdown": -0.087
+      "date": "2024-06-11",
+      "strategy": 1.0162,
+      "benchmark": 1.2181,
+      "drawdown": -0.1079
     },
     {
-      "date": "2025-06-09",
-      "strategy": 1.1285,
-      "benchmark": 1.218,
-      "drawdown": -0.0862
+      "date": "2024-06-12",
+      "strategy": 1.0126,
+      "benchmark": 1.2325,
+      "drawdown": -0.1111
     },
     {
-      "date": "2025-06-10",
-      "strategy": 1.1611,
-      "benchmark": 1.2433,
-      "drawdown": -0.0599
+      "date": "2024-06-13",
+      "strategy": 1.0509,
+      "benchmark": 1.2472,
+      "drawdown": -0.0775
     },
     {
-      "date": "2025-06-11",
-      "strategy": 1.1775,
-      "benchmark": 1.256,
-      "drawdown": -0.0466
+      "date": "2024-06-14",
+      "strategy": 1.0625,
+      "benchmark": 1.258,
+      "drawdown": -0.0673
     },
     {
-      "date": "2025-06-12",
-      "strategy": 1.1744,
-      "benchmark": 1.2459,
-      "drawdown": -0.0491
+      "date": "2024-06-17",
+      "strategy": 1.0573,
+      "benchmark": 1.2575,
+      "drawdown": -0.0719
     },
     {
-      "date": "2025-06-13",
-      "strategy": 1.1699,
-      "benchmark": 1.2338,
-      "drawdown": -0.0527
+      "date": "2024-06-18",
+      "strategy": 1.0677,
+      "benchmark": 1.2721,
+      "drawdown": -0.0627
     },
     {
-      "date": "2025-06-16",
-      "strategy": 1.1725,
-      "benchmark": 1.2326,
-      "drawdown": -0.0506
+      "date": "2024-06-19",
+      "strategy": 1.0825,
+      "benchmark": 1.2974,
+      "drawdown": -0.0497
     },
     {
-      "date": "2025-06-17",
-      "strategy": 1.1838,
-      "benchmark": 1.2416,
-      "drawdown": -0.0415
+      "date": "2024-06-20",
+      "strategy": 1.0946,
+      "benchmark": 1.3084,
+      "drawdown": -0.0391
     },
     {
-      "date": "2025-06-18",
-      "strategy": 1.1907,
-      "benchmark": 1.2497,
-      "drawdown": -0.0359
-    },
-    {
-      "date": "2025-06-19",
-      "strategy": 1.1814,
-      "benchmark": 1.23,
-      "drawdown": -0.0434
-    },
-    {
-      "date": "2025-06-20",
-      "strategy": 1.1834,
-      "benchmark": 1.2323,
+      "date": "2024-06-21",
+      "strategy": 1.0915,
+      "benchmark": 1.2998,
       "drawdown": -0.0418
     },
     {
+      "date": "2024-06-24",
+      "strategy": 1.0849,
+      "benchmark": 1.2753,
+      "drawdown": -0.0476
+    },
+    {
+      "date": "2024-06-25",
+      "strategy": 1.0867,
+      "benchmark": 1.2787,
+      "drawdown": -0.046
+    },
+    {
+      "date": "2024-06-26",
+      "strategy": 1.0834,
+      "benchmark": 1.2849,
+      "drawdown": -0.0489
+    },
+    {
+      "date": "2024-06-27",
+      "strategy": 1.0786,
+      "benchmark": 1.2804,
+      "drawdown": -0.0532
+    },
+    {
+      "date": "2024-06-28",
+      "strategy": 1.0761,
+      "benchmark": 1.2875,
+      "drawdown": -0.0553
+    },
+    {
+      "date": "2024-07-01",
+      "strategy": 1.0655,
+      "benchmark": 1.2889,
+      "drawdown": -0.0646
+    },
+    {
+      "date": "2024-07-02",
+      "strategy": 1.0757,
+      "benchmark": 1.2789,
+      "drawdown": -0.0557
+    },
+    {
+      "date": "2024-07-03",
+      "strategy": 1.0788,
+      "benchmark": 1.2953,
+      "drawdown": -0.0529
+    },
+    {
+      "date": "2024-07-04",
+      "strategy": 1.0917,
+      "benchmark": 1.3149,
+      "drawdown": -0.0417
+    },
+    {
+      "date": "2024-07-05",
+      "strategy": 1.0887,
+      "benchmark": 1.3168,
+      "drawdown": -0.0443
+    },
+    {
+      "date": "2024-07-08",
+      "strategy": 1.0825,
+      "benchmark": 1.3348,
+      "drawdown": -0.0497
+    },
+    {
+      "date": "2024-07-09",
+      "strategy": 1.0963,
+      "benchmark": 1.336,
+      "drawdown": -0.0376
+    },
+    {
+      "date": "2024-07-10",
+      "strategy": 1.0979,
+      "benchmark": 1.342,
+      "drawdown": -0.0362
+    },
+    {
+      "date": "2024-07-11",
+      "strategy": 1.1057,
+      "benchmark": 1.3634,
+      "drawdown": -0.0293
+    },
+    {
+      "date": "2024-07-12",
+      "strategy": 1.0741,
+      "benchmark": 1.3369,
+      "drawdown": -0.0571
+    },
+    {
+      "date": "2024-07-15",
+      "strategy": 1.0797,
+      "benchmark": 1.3348,
+      "drawdown": -0.0522
+    },
+    {
+      "date": "2024-07-16",
+      "strategy": 1.0718,
+      "benchmark": 1.3414,
+      "drawdown": -0.0591
+    },
+    {
+      "date": "2024-07-17",
+      "strategy": 1.0604,
+      "benchmark": 1.3287,
+      "drawdown": -0.0691
+    },
+    {
+      "date": "2024-07-18",
+      "strategy": 1.044,
+      "benchmark": 1.3079,
+      "drawdown": -0.0835
+    },
+    {
+      "date": "2024-07-19",
+      "strategy": 1.0181,
+      "benchmark": 1.2784,
+      "drawdown": -0.1062
+    },
+    {
+      "date": "2024-07-22",
+      "strategy": 0.9733,
+      "benchmark": 1.2441,
+      "drawdown": -0.1456
+    },
+    {
+      "date": "2024-07-23",
+      "strategy": 1.0024,
+      "benchmark": 1.2785,
+      "drawdown": -0.12
+    },
+    {
+      "date": "2024-07-26",
+      "strategy": 0.9889,
+      "benchmark": 1.2364,
+      "drawdown": -0.1319
+    },
+    {
+      "date": "2024-07-29",
+      "strategy": 0.9535,
+      "benchmark": 1.239,
+      "drawdown": -0.1629
+    },
+    {
+      "date": "2024-07-30",
+      "strategy": 0.9633,
+      "benchmark": 1.2423,
+      "drawdown": -0.1544
+    },
+    {
+      "date": "2024-07-31",
+      "strategy": 0.9713,
+      "benchmark": 1.2409,
+      "drawdown": -0.1473
+    },
+    {
+      "date": "2024-08-01",
+      "strategy": 1.0119,
+      "benchmark": 1.2657,
+      "drawdown": -0.1117
+    },
+    {
+      "date": "2024-08-02",
+      "strategy": 0.9566,
+      "benchmark": 1.2095,
+      "drawdown": -0.1602
+    },
+    {
+      "date": "2024-08-05",
+      "strategy": 0.8788,
+      "benchmark": 1.1085,
+      "drawdown": -0.2285
+    },
+    {
+      "date": "2024-08-06",
+      "strategy": 0.8897,
+      "benchmark": 1.146,
+      "drawdown": -0.219
+    },
+    {
+      "date": "2024-08-07",
+      "strategy": 0.9326,
+      "benchmark": 1.1904,
+      "drawdown": -0.1813
+    },
+    {
+      "date": "2024-08-08",
+      "strategy": 0.931,
+      "benchmark": 1.1666,
+      "drawdown": -0.1827
+    },
+    {
+      "date": "2024-08-09",
+      "strategy": 0.939,
+      "benchmark": 1.2001,
+      "drawdown": -0.1757
+    },
+    {
+      "date": "2024-08-12",
+      "strategy": 0.9532,
+      "benchmark": 1.2171,
+      "drawdown": -0.1632
+    },
+    {
+      "date": "2024-08-13",
+      "strategy": 0.9431,
+      "benchmark": 1.2184,
+      "drawdown": -0.1721
+    },
+    {
+      "date": "2024-08-14",
+      "strategy": 0.9301,
+      "benchmark": 1.2313,
+      "drawdown": -0.1835
+    },
+    {
+      "date": "2024-08-15",
+      "strategy": 0.9222,
+      "benchmark": 1.2239,
+      "drawdown": -0.1904
+    },
+    {
+      "date": "2024-08-16",
+      "strategy": 0.9541,
+      "benchmark": 1.2493,
+      "drawdown": -0.1625
+    },
+    {
+      "date": "2024-08-19",
+      "strategy": 0.9578,
+      "benchmark": 1.2527,
+      "drawdown": -0.1592
+    },
+    {
+      "date": "2024-08-20",
+      "strategy": 0.9612,
+      "benchmark": 1.2538,
+      "drawdown": -0.1562
+    },
+    {
+      "date": "2024-08-21",
+      "strategy": 0.9613,
+      "benchmark": 1.2431,
+      "drawdown": -0.1561
+    },
+    {
+      "date": "2024-08-22",
+      "strategy": 0.9546,
+      "benchmark": 1.2381,
+      "drawdown": -0.162
+    },
+    {
+      "date": "2024-08-23",
+      "strategy": 0.9561,
+      "benchmark": 1.2386,
+      "drawdown": -0.1607
+    },
+    {
+      "date": "2024-08-26",
+      "strategy": 0.9431,
+      "benchmark": 1.2432,
+      "drawdown": -0.1721
+    },
+    {
+      "date": "2024-08-27",
+      "strategy": 0.9393,
+      "benchmark": 1.2401,
+      "drawdown": -0.1754
+    },
+    {
+      "date": "2024-08-28",
+      "strategy": 0.9385,
+      "benchmark": 1.2505,
+      "drawdown": -0.1761
+    },
+    {
+      "date": "2024-08-29",
+      "strategy": 0.9404,
+      "benchmark": 1.2411,
+      "drawdown": -0.1744
+    },
+    {
+      "date": "2024-08-30",
+      "strategy": 0.9429,
+      "benchmark": 1.2448,
+      "drawdown": -0.1722
+    },
+    {
+      "date": "2024-09-02",
+      "strategy": 0.9399,
+      "benchmark": 1.2429,
+      "drawdown": -0.1749
+    },
+    {
+      "date": "2024-09-03",
+      "strategy": 0.9338,
+      "benchmark": 1.2349,
+      "drawdown": -0.1802
+    },
+    {
+      "date": "2024-09-04",
+      "strategy": 0.9376,
+      "benchmark": 1.1791,
+      "drawdown": -0.177
+    },
+    {
+      "date": "2024-09-05",
+      "strategy": 0.9485,
+      "benchmark": 1.1844,
+      "drawdown": -0.1673
+    },
+    {
+      "date": "2024-09-06",
+      "strategy": 0.958,
+      "benchmark": 1.1982,
+      "drawdown": -0.159
+    },
+    {
+      "date": "2024-09-09",
+      "strategy": 0.9438,
+      "benchmark": 1.1819,
+      "drawdown": -0.1715
+    },
+    {
+      "date": "2024-09-10",
+      "strategy": 0.9315,
+      "benchmark": 1.1775,
+      "drawdown": -0.1822
+    },
+    {
+      "date": "2024-09-11",
+      "strategy": 0.9394,
+      "benchmark": 1.1756,
+      "drawdown": -0.1754
+    },
+    {
+      "date": "2024-09-12",
+      "strategy": 0.9668,
+      "benchmark": 1.2104,
+      "drawdown": -0.1513
+    },
+    {
+      "date": "2024-09-13",
+      "strategy": 0.9673,
+      "benchmark": 1.2163,
+      "drawdown": -0.1509
+    },
+    {
+      "date": "2024-09-16",
+      "strategy": 0.9619,
+      "benchmark": 1.2214,
+      "drawdown": -0.1556
+    },
+    {
+      "date": "2024-09-18",
+      "strategy": 0.9656,
+      "benchmark": 1.2118,
+      "drawdown": -0.1523
+    },
+    {
+      "date": "2024-09-19",
+      "strategy": 0.9811,
+      "benchmark": 1.2322,
+      "drawdown": -0.1387
+    },
+    {
+      "date": "2024-09-20",
+      "strategy": 0.98,
+      "benchmark": 1.2387,
+      "drawdown": -0.1397
+    },
+    {
+      "date": "2024-09-23",
+      "strategy": 0.9944,
+      "benchmark": 1.2457,
+      "drawdown": -0.1271
+    },
+    {
+      "date": "2024-09-24",
+      "strategy": 1.0205,
+      "benchmark": 1.2539,
+      "drawdown": -0.1041
+    },
+    {
+      "date": "2024-09-25",
+      "strategy": 1.0335,
+      "benchmark": 1.2723,
+      "drawdown": -0.0928
+    },
+    {
+      "date": "2024-09-26",
+      "strategy": 1.033,
+      "benchmark": 1.2778,
+      "drawdown": -0.0932
+    },
+    {
+      "date": "2024-09-27",
+      "strategy": 1.0272,
+      "benchmark": 1.2758,
+      "drawdown": -0.0983
+    },
+    {
+      "date": "2024-09-30",
+      "strategy": 1.0041,
+      "benchmark": 1.2423,
+      "drawdown": -0.1185
+    },
+    {
+      "date": "2024-10-01",
+      "strategy": 1.0115,
+      "benchmark": 1.2516,
+      "drawdown": -0.112
+    },
+    {
+      "date": "2024-10-04",
+      "strategy": 0.9915,
+      "benchmark": 1.2467,
+      "drawdown": -0.1296
+    },
+    {
+      "date": "2024-10-07",
+      "strategy": 0.9963,
+      "benchmark": 1.269,
+      "drawdown": -0.1254
+    },
+    {
+      "date": "2024-10-08",
+      "strategy": 0.9929,
+      "benchmark": 1.2639,
+      "drawdown": -0.1284
+    },
+    {
+      "date": "2024-10-09",
+      "strategy": 0.9809,
+      "benchmark": 1.2666,
+      "drawdown": -0.1389
+    },
+    {
+      "date": "2024-10-11",
+      "strategy": 0.9865,
+      "benchmark": 1.2802,
+      "drawdown": -0.134
+    },
+    {
+      "date": "2024-10-14",
+      "strategy": 0.9966,
+      "benchmark": 1.2843,
+      "drawdown": -0.1251
+    },
+    {
+      "date": "2024-10-15",
+      "strategy": 1.0007,
+      "benchmark": 1.302,
+      "drawdown": -0.1215
+    },
+    {
+      "date": "2024-10-16",
+      "strategy": 0.9978,
+      "benchmark": 1.2863,
+      "drawdown": -0.1241
+    },
+    {
+      "date": "2024-10-17",
+      "strategy": 1.0029,
+      "benchmark": 1.2887,
+      "drawdown": -0.1196
+    },
+    {
+      "date": "2024-10-18",
+      "strategy": 1.0031,
+      "benchmark": 1.3129,
+      "drawdown": -0.1194
+    },
+    {
+      "date": "2024-10-21",
+      "strategy": 1.0241,
+      "benchmark": 1.316,
+      "drawdown": -0.101
+    },
+    {
+      "date": "2024-10-22",
+      "strategy": 1.0372,
+      "benchmark": 1.3156,
+      "drawdown": -0.0895
+    },
+    {
+      "date": "2024-10-23",
+      "strategy": 1.0292,
+      "benchmark": 1.3044,
+      "drawdown": -0.0965
+    },
+    {
+      "date": "2024-10-24",
+      "strategy": 1.0174,
+      "benchmark": 1.2964,
+      "drawdown": -0.1068
+    },
+    {
+      "date": "2024-10-25",
+      "strategy": 1.0136,
+      "benchmark": 1.3051,
+      "drawdown": -0.1102
+    },
+    {
+      "date": "2024-10-28",
+      "strategy": 1.0127,
+      "benchmark": 1.2967,
+      "drawdown": -0.111
+    },
+    {
+      "date": "2024-10-29",
+      "strategy": 1.0056,
+      "benchmark": 1.2816,
+      "drawdown": -0.1172
+    },
+    {
+      "date": "2024-10-30",
+      "strategy": 1.0212,
+      "benchmark": 1.2756,
+      "drawdown": -0.1036
+    },
+    {
+      "date": "2024-11-01",
+      "strategy": 1.0141,
+      "benchmark": 1.2734,
+      "drawdown": -0.1098
+    },
+    {
+      "date": "2024-11-04",
+      "strategy": 1.0374,
+      "benchmark": 1.2837,
+      "drawdown": -0.0893
+    },
+    {
+      "date": "2024-11-05",
+      "strategy": 1.0402,
+      "benchmark": 1.2916,
+      "drawdown": -0.0869
+    },
+    {
+      "date": "2024-11-06",
+      "strategy": 1.0396,
+      "benchmark": 1.2978,
+      "drawdown": -0.0873
+    },
+    {
+      "date": "2024-11-07",
+      "strategy": 1.0441,
+      "benchmark": 1.3085,
+      "drawdown": -0.0834
+    },
+    {
+      "date": "2024-11-08",
+      "strategy": 1.0418,
+      "benchmark": 1.3166,
+      "drawdown": -0.0854
+    },
+    {
+      "date": "2024-11-11",
+      "strategy": 1.0392,
+      "benchmark": 1.3153,
+      "drawdown": -0.0878
+    },
+    {
+      "date": "2024-11-12",
+      "strategy": 1.0124,
+      "benchmark": 1.2846,
+      "drawdown": -0.1112
+    },
+    {
+      "date": "2024-11-13",
+      "strategy": 1.0129,
+      "benchmark": 1.2779,
+      "drawdown": -0.1109
+    },
+    {
+      "date": "2024-11-14",
+      "strategy": 1.0075,
+      "benchmark": 1.2698,
+      "drawdown": -0.1156
+    },
+    {
+      "date": "2024-11-15",
+      "strategy": 1.0039,
+      "benchmark": 1.2713,
+      "drawdown": -0.1188
+    },
+    {
+      "date": "2024-11-18",
+      "strategy": 0.9855,
+      "benchmark": 1.2603,
+      "drawdown": -0.1349
+    },
+    {
+      "date": "2024-11-19",
+      "strategy": 0.9963,
+      "benchmark": 1.2772,
+      "drawdown": -0.1254
+    },
+    {
+      "date": "2024-11-20",
+      "strategy": 0.9874,
+      "benchmark": 1.2682,
+      "drawdown": -0.1332
+    },
+    {
+      "date": "2024-11-21",
+      "strategy": 1.0022,
+      "benchmark": 1.2608,
+      "drawdown": -0.1202
+    },
+    {
+      "date": "2024-11-22",
+      "strategy": 0.9979,
+      "benchmark": 1.2803,
+      "drawdown": -0.124
+    },
+    {
+      "date": "2024-11-25",
+      "strategy": 1.0029,
+      "benchmark": 1.2828,
+      "drawdown": -0.1196
+    },
+    {
+      "date": "2024-11-26",
+      "strategy": 1.001,
+      "benchmark": 1.2677,
+      "drawdown": -0.1212
+    },
+    {
+      "date": "2024-11-27",
+      "strategy": 0.968,
+      "benchmark": 1.2485,
+      "drawdown": -0.1503
+    },
+    {
+      "date": "2024-11-28",
+      "strategy": 0.9667,
+      "benchmark": 1.2465,
+      "drawdown": -0.1514
+    },
+    {
+      "date": "2024-11-29",
+      "strategy": 0.9708,
+      "benchmark": 1.2444,
+      "drawdown": -0.1478
+    },
+    {
+      "date": "2024-12-02",
+      "strategy": 0.9957,
+      "benchmark": 1.271,
+      "drawdown": -0.1259
+    },
+    {
+      "date": "2024-12-03",
+      "strategy": 1.0102,
+      "benchmark": 1.2872,
+      "drawdown": -0.1132
+    },
+    {
+      "date": "2024-12-04",
+      "strategy": 1.0197,
+      "benchmark": 1.2999,
+      "drawdown": -0.1049
+    },
+    {
+      "date": "2024-12-05",
+      "strategy": 1.0168,
+      "benchmark": 1.3006,
+      "drawdown": -0.1074
+    },
+    {
+      "date": "2024-12-06",
+      "strategy": 1.027,
+      "benchmark": 1.2965,
+      "drawdown": -0.0985
+    },
+    {
+      "date": "2024-12-09",
+      "strategy": 1.0545,
+      "benchmark": 1.3009,
+      "drawdown": -0.0743
+    },
+    {
+      "date": "2024-12-10",
+      "strategy": 1.044,
+      "benchmark": 1.2927,
+      "drawdown": -0.0835
+    },
+    {
+      "date": "2024-12-11",
+      "strategy": 1.049,
+      "benchmark": 1.2803,
+      "drawdown": -0.0791
+    },
+    {
+      "date": "2024-12-12",
+      "strategy": 1.0467,
+      "benchmark": 1.2883,
+      "drawdown": -0.0812
+    },
+    {
+      "date": "2024-12-13",
+      "strategy": 1.0499,
+      "benchmark": 1.2868,
+      "drawdown": -0.0783
+    },
+    {
+      "date": "2024-12-16",
+      "strategy": 1.0299,
+      "benchmark": 1.2879,
+      "drawdown": -0.0959
+    },
+    {
+      "date": "2024-12-17",
+      "strategy": 1.0352,
+      "benchmark": 1.2867,
+      "drawdown": -0.0912
+    },
+    {
+      "date": "2024-12-18",
+      "strategy": 1.0608,
+      "benchmark": 1.2951,
+      "drawdown": -0.0688
+    },
+    {
+      "date": "2024-12-19",
+      "strategy": 1.0493,
+      "benchmark": 1.2819,
+      "drawdown": -0.0789
+    },
+    {
+      "date": "2024-12-20",
+      "strategy": 1.0379,
+      "benchmark": 1.2583,
+      "drawdown": -0.0889
+    },
+    {
+      "date": "2024-12-23",
+      "strategy": 1.0569,
+      "benchmark": 1.2915,
+      "drawdown": -0.0722
+    },
+    {
+      "date": "2024-12-24",
+      "strategy": 1.0577,
+      "benchmark": 1.2924,
+      "drawdown": -0.0715
+    },
+    {
+      "date": "2024-12-25",
+      "strategy": 1.0565,
+      "benchmark": 1.298,
+      "drawdown": -0.0725
+    },
+    {
+      "date": "2024-12-26",
+      "strategy": 1.0652,
+      "benchmark": 1.2995,
+      "drawdown": -0.0649
+    },
+    {
+      "date": "2024-12-27",
+      "strategy": 1.0662,
+      "benchmark": 1.3011,
+      "drawdown": -0.064
+    },
+    {
+      "date": "2024-12-30",
+      "strategy": 1.0568,
+      "benchmark": 1.2963,
+      "drawdown": -0.0723
+    },
+    {
+      "date": "2024-12-31",
+      "strategy": 1.0569,
+      "benchmark": 1.2876,
+      "drawdown": -0.0722
+    },
+    {
+      "date": "2025-01-02",
+      "strategy": 1.0415,
+      "benchmark": 1.2763,
+      "drawdown": -0.0857
+    },
+    {
+      "date": "2025-01-03",
+      "strategy": 1.0538,
+      "benchmark": 1.2805,
+      "drawdown": -0.075
+    },
+    {
+      "date": "2025-01-06",
+      "strategy": 1.0752,
+      "benchmark": 1.3163,
+      "drawdown": -0.0561
+    },
+    {
+      "date": "2025-01-07",
+      "strategy": 1.0846,
+      "benchmark": 1.3221,
+      "drawdown": -0.0479
+    },
+    {
+      "date": "2025-01-08",
+      "strategy": 1.0754,
+      "benchmark": 1.3084,
+      "drawdown": -0.056
+    },
+    {
+      "date": "2025-01-09",
+      "strategy": 1.0479,
+      "benchmark": 1.2902,
+      "drawdown": -0.0801
+    },
+    {
+      "date": "2025-01-10",
+      "strategy": 1.0438,
+      "benchmark": 1.2863,
+      "drawdown": -0.0837
+    },
+    {
+      "date": "2025-01-13",
+      "strategy": 1.0056,
+      "benchmark": 1.2571,
+      "drawdown": -0.1172
+    },
+    {
+      "date": "2025-01-14",
+      "strategy": 1.0076,
+      "benchmark": 1.2743,
+      "drawdown": -0.1155
+    },
+    {
+      "date": "2025-01-15",
+      "strategy": 0.9851,
+      "benchmark": 1.2585,
+      "drawdown": -0.1352
+    },
+    {
+      "date": "2025-01-16",
+      "strategy": 0.9743,
+      "benchmark": 1.2871,
+      "drawdown": -0.1447
+    },
+    {
+      "date": "2025-01-17",
+      "strategy": 0.9753,
+      "benchmark": 1.2939,
+      "drawdown": -0.1439
+    },
+    {
+      "date": "2025-01-20",
+      "strategy": 1.0004,
+      "benchmark": 1.3006,
+      "drawdown": -0.1218
+    },
+    {
+      "date": "2025-01-21",
+      "strategy": 0.9975,
+      "benchmark": 1.3024,
+      "drawdown": -0.1243
+    },
+    {
+      "date": "2025-01-22",
+      "strategy": 1.0112,
+      "benchmark": 1.315,
+      "drawdown": -0.1123
+    },
+    {
+      "date": "2025-02-03",
+      "strategy": 1.0164,
+      "benchmark": 1.2686,
+      "drawdown": -0.1078
+    },
+    {
+      "date": "2025-02-04",
+      "strategy": 1.0262,
+      "benchmark": 1.2741,
+      "drawdown": -0.0992
+    },
+    {
+      "date": "2025-02-05",
+      "strategy": 1.0586,
+      "benchmark": 1.2947,
+      "drawdown": -0.0707
+    },
+    {
+      "date": "2025-02-06",
+      "strategy": 1.0747,
+      "benchmark": 1.3034,
+      "drawdown": -0.0566
+    },
+    {
+      "date": "2025-02-07",
+      "strategy": 1.1023,
+      "benchmark": 1.3124,
+      "drawdown": -0.0324
+    },
+    {
+      "date": "2025-02-10",
+      "strategy": 1.0914,
+      "benchmark": 1.2998,
+      "drawdown": -0.0419
+    },
+    {
+      "date": "2025-02-11",
+      "strategy": 1.1013,
+      "benchmark": 1.3071,
+      "drawdown": -0.0332
+    },
+    {
+      "date": "2025-02-12",
+      "strategy": 1.0995,
+      "benchmark": 1.3019,
+      "drawdown": -0.0348
+    },
+    {
+      "date": "2025-02-13",
+      "strategy": 1.0958,
+      "benchmark": 1.308,
+      "drawdown": -0.0381
+    },
+    {
+      "date": "2025-02-14",
+      "strategy": 1.0749,
+      "benchmark": 1.2942,
+      "drawdown": -0.0564
+    },
+    {
+      "date": "2025-02-17",
+      "strategy": 1.0816,
+      "benchmark": 1.3139,
+      "drawdown": -0.0505
+    },
+    {
+      "date": "2025-02-18",
+      "strategy": 1.0846,
+      "benchmark": 1.3229,
+      "drawdown": -0.0479
+    },
+    {
+      "date": "2025-02-19",
+      "strategy": 1.0793,
+      "benchmark": 1.3194,
+      "drawdown": -0.0525
+    },
+    {
+      "date": "2025-02-20",
+      "strategy": 1.0749,
+      "benchmark": 1.3129,
+      "drawdown": -0.0564
+    },
+    {
+      "date": "2025-02-21",
+      "strategy": 1.0841,
+      "benchmark": 1.3265,
+      "drawdown": -0.0483
+    },
+    {
+      "date": "2025-02-24",
+      "strategy": 1.101,
+      "benchmark": 1.3173,
+      "drawdown": -0.0335
+    },
+    {
+      "date": "2025-02-25",
+      "strategy": 1.0952,
+      "benchmark": 1.3016,
+      "drawdown": -0.0385
+    },
+    {
+      "date": "2025-02-26",
+      "strategy": 1.1033,
+      "benchmark": 1.3082,
+      "drawdown": -0.0314
+    },
+    {
+      "date": "2025-02-27",
+      "strategy": 1.0828,
+      "benchmark": 1.2886,
+      "drawdown": -0.0494
+    },
+    {
+      "date": "2025-03-03",
+      "strategy": 1.0751,
+      "benchmark": 1.272,
+      "drawdown": -0.0562
+    },
+    {
+      "date": "2025-03-04",
+      "strategy": 1.0894,
+      "benchmark": 1.2631,
+      "drawdown": -0.0436
+    },
+    {
+      "date": "2025-03-05",
+      "strategy": 1.0917,
+      "benchmark": 1.2785,
+      "drawdown": -0.0417
+    },
+    {
+      "date": "2025-03-06",
+      "strategy": 1.0945,
+      "benchmark": 1.2698,
+      "drawdown": -0.0392
+    },
+    {
+      "date": "2025-03-07",
+      "strategy": 1.0854,
+      "benchmark": 1.262,
+      "drawdown": -0.0471
+    },
+    {
+      "date": "2025-03-10",
+      "strategy": 1.0717,
+      "benchmark": 1.2554,
+      "drawdown": -0.0592
+    },
+    {
+      "date": "2025-03-11",
+      "strategy": 1.0729,
+      "benchmark": 1.2337,
+      "drawdown": -0.0581
+    },
+    {
+      "date": "2025-03-12",
+      "strategy": 1.0796,
+      "benchmark": 1.2453,
+      "drawdown": -0.0523
+    },
+    {
+      "date": "2025-03-13",
+      "strategy": 1.0793,
+      "benchmark": 1.2276,
+      "drawdown": -0.0525
+    },
+    {
+      "date": "2025-03-14",
+      "strategy": 1.0738,
+      "benchmark": 1.228,
+      "drawdown": -0.0574
+    },
+    {
+      "date": "2025-03-17",
+      "strategy": 1.0854,
+      "benchmark": 1.2364,
+      "drawdown": -0.0472
+    },
+    {
+      "date": "2025-03-18",
+      "strategy": 1.0884,
+      "benchmark": 1.245,
+      "drawdown": -0.0445
+    },
+    {
+      "date": "2025-03-19",
+      "strategy": 1.0771,
+      "benchmark": 1.2276,
+      "drawdown": -0.0544
+    },
+    {
+      "date": "2025-03-20",
+      "strategy": 1.0919,
+      "benchmark": 1.2509,
+      "drawdown": -0.0415
+    },
+    {
+      "date": "2025-03-21",
+      "strategy": 1.0842,
+      "benchmark": 1.2415,
+      "drawdown": -0.0483
+    },
+    {
+      "date": "2025-03-24",
+      "strategy": 1.0879,
+      "benchmark": 1.2357,
+      "drawdown": -0.045
+    },
+    {
+      "date": "2025-03-25",
+      "strategy": 1.0811,
+      "benchmark": 1.245,
+      "drawdown": -0.0509
+    },
+    {
+      "date": "2025-03-26",
+      "strategy": 1.0806,
+      "benchmark": 1.2443,
+      "drawdown": -0.0514
+    },
+    {
+      "date": "2025-03-27",
+      "strategy": 1.0665,
+      "benchmark": 1.2271,
+      "drawdown": -0.0637
+    },
+    {
+      "date": "2025-03-28",
+      "strategy": 1.0511,
+      "benchmark": 1.2076,
+      "drawdown": -0.0773
+    },
+    {
+      "date": "2025-03-31",
+      "strategy": 1.0147,
+      "benchmark": 1.1569,
+      "drawdown": -0.1093
+    },
+    {
+      "date": "2025-04-01",
+      "strategy": 1.0314,
+      "benchmark": 1.1895,
+      "drawdown": -0.0946
+    },
+    {
+      "date": "2025-04-02",
+      "strategy": 1.0403,
+      "benchmark": 1.1905,
+      "drawdown": -0.0867
+    },
+    {
+      "date": "2025-04-07",
+      "strategy": 0.9375,
+      "benchmark": 1.0751,
+      "drawdown": -0.177
+    },
+    {
+      "date": "2025-04-08",
+      "strategy": 0.8991,
+      "benchmark": 1.0319,
+      "drawdown": -0.2107
+    },
+    {
+      "date": "2025-04-09",
+      "strategy": 0.8542,
+      "benchmark": 0.9722,
+      "drawdown": -0.2501
+    },
+    {
+      "date": "2025-04-10",
+      "strategy": 0.8523,
+      "benchmark": 1.0621,
+      "drawdown": -0.2518
+    },
+    {
+      "date": "2025-04-11",
+      "strategy": 0.9169,
+      "benchmark": 1.0916,
+      "drawdown": -0.1951
+    },
+    {
+      "date": "2025-04-14",
+      "strategy": 0.9426,
+      "benchmark": 1.0908,
+      "drawdown": -0.1725
+    },
+    {
+      "date": "2025-04-15",
+      "strategy": 0.9772,
+      "benchmark": 1.11,
+      "drawdown": -0.1421
+    },
+    {
+      "date": "2025-04-16",
+      "strategy": 0.9455,
+      "benchmark": 1.0882,
+      "drawdown": -0.1699
+    },
+    {
+      "date": "2025-04-17",
+      "strategy": 0.9527,
+      "benchmark": 1.081,
+      "drawdown": -0.1637
+    },
+    {
+      "date": "2025-04-18",
+      "strategy": 0.9584,
+      "benchmark": 1.0842,
+      "drawdown": -0.1587
+    },
+    {
+      "date": "2025-04-21",
+      "strategy": 0.9391,
+      "benchmark": 1.068,
+      "drawdown": -0.1756
+    },
+    {
+      "date": "2025-04-22",
+      "strategy": 0.9117,
+      "benchmark": 1.0505,
+      "drawdown": -0.1996
+    },
+    {
+      "date": "2025-04-23",
+      "strategy": 0.9602,
+      "benchmark": 1.0978,
+      "drawdown": -0.1571
+    },
+    {
+      "date": "2025-04-24",
+      "strategy": 0.9444,
+      "benchmark": 1.0888,
+      "drawdown": -0.171
+    },
+    {
+      "date": "2025-04-25",
+      "strategy": 0.9764,
+      "benchmark": 1.1109,
+      "drawdown": -0.1429
+    },
+    {
+      "date": "2025-04-28",
+      "strategy": 0.9884,
+      "benchmark": 1.1199,
+      "drawdown": -0.1323
+    },
+    {
+      "date": "2025-04-29",
+      "strategy": 1.0067,
+      "benchmark": 1.131,
+      "drawdown": -0.1163
+    },
+    {
+      "date": "2025-04-30",
+      "strategy": 1.0101,
+      "benchmark": 1.1311,
+      "drawdown": -0.1133
+    },
+    {
+      "date": "2025-05-02",
+      "strategy": 1.0246,
+      "benchmark": 1.162,
+      "drawdown": -0.1006
+    },
+    {
+      "date": "2025-05-05",
+      "strategy": 1.0099,
+      "benchmark": 1.1478,
+      "drawdown": -0.1135
+    },
+    {
+      "date": "2025-05-06",
+      "strategy": 1.0208,
+      "benchmark": 1.1472,
+      "drawdown": -0.1039
+    },
+    {
+      "date": "2025-05-07",
+      "strategy": 1.0137,
+      "benchmark": 1.1485,
+      "drawdown": -0.1101
+    },
+    {
+      "date": "2025-05-08",
+      "strategy": 1.0202,
+      "benchmark": 1.1483,
+      "drawdown": -0.1045
+    },
+    {
+      "date": "2025-05-09",
+      "strategy": 1.0274,
+      "benchmark": 1.1691,
+      "drawdown": -0.0981
+    },
+    {
+      "date": "2025-05-12",
+      "strategy": 1.0426,
+      "benchmark": 1.1811,
+      "drawdown": -0.0847
+    },
+    {
+      "date": "2025-05-13",
+      "strategy": 1.0579,
+      "benchmark": 1.1923,
+      "drawdown": -0.0713
+    },
+    {
+      "date": "2025-05-14",
+      "strategy": 1.0684,
+      "benchmark": 1.2176,
+      "drawdown": -0.0621
+    },
+    {
+      "date": "2025-05-15",
+      "strategy": 1.0742,
+      "benchmark": 1.2147,
+      "drawdown": -0.057
+    },
+    {
+      "date": "2025-05-16",
+      "strategy": 1.0875,
+      "benchmark": 1.221,
+      "drawdown": -0.0453
+    },
+    {
+      "date": "2025-05-19",
+      "strategy": 1.0685,
+      "benchmark": 1.2032,
+      "drawdown": -0.062
+    },
+    {
+      "date": "2025-05-20",
+      "strategy": 1.0769,
+      "benchmark": 1.2033,
+      "drawdown": -0.0547
+    },
+    {
+      "date": "2025-05-21",
+      "strategy": 1.1077,
+      "benchmark": 1.2188,
+      "drawdown": -0.0276
+    },
+    {
+      "date": "2025-05-22",
+      "strategy": 1.1117,
+      "benchmark": 1.2114,
+      "drawdown": -0.0241
+    },
+    {
+      "date": "2025-05-23",
+      "strategy": 1.0988,
+      "benchmark": 1.2103,
+      "drawdown": -0.0354
+    },
+    {
+      "date": "2025-05-26",
+      "strategy": 1.0933,
+      "benchmark": 1.2039,
+      "drawdown": -0.0402
+    },
+    {
+      "date": "2025-05-27",
+      "strategy": 1.078,
+      "benchmark": 1.1927,
+      "drawdown": -0.0537
+    },
+    {
+      "date": "2025-05-28",
+      "strategy": 1.0865,
+      "benchmark": 1.1939,
+      "drawdown": -0.0462
+    },
+    {
+      "date": "2025-05-29",
+      "strategy": 1.0928,
+      "benchmark": 1.1933,
+      "drawdown": -0.0407
+    },
+    {
+      "date": "2025-06-02",
+      "strategy": 1.0746,
+      "benchmark": 1.174,
+      "drawdown": -0.0566
+    },
+    {
+      "date": "2025-06-03",
+      "strategy": 1.094,
+      "benchmark": 1.181,
+      "drawdown": -0.0397
+    },
+    {
+      "date": "2025-06-04",
+      "strategy": 1.108,
+      "benchmark": 1.2084,
+      "drawdown": -0.0273
+    },
+    {
+      "date": "2025-06-05",
+      "strategy": 1.1044,
+      "benchmark": 1.2116,
+      "drawdown": -0.0305
+    },
+    {
+      "date": "2025-06-06",
+      "strategy": 1.1029,
+      "benchmark": 1.2108,
+      "drawdown": -0.0318
+    },
+    {
+      "date": "2025-06-09",
+      "strategy": 1.0961,
+      "benchmark": 1.218,
+      "drawdown": -0.0378
+    },
+    {
+      "date": "2025-06-10",
+      "strategy": 1.1152,
+      "benchmark": 1.2433,
+      "drawdown": -0.021
+    },
+    {
+      "date": "2025-06-11",
+      "strategy": 1.1256,
+      "benchmark": 1.256,
+      "drawdown": -0.0119
+    },
+    {
+      "date": "2025-06-12",
+      "strategy": 1.1268,
+      "benchmark": 1.2459,
+      "drawdown": -0.0108
+    },
+    {
+      "date": "2025-06-13",
+      "strategy": 1.1227,
+      "benchmark": 1.2338,
+      "drawdown": -0.0144
+    },
+    {
+      "date": "2025-06-16",
+      "strategy": 1.126,
+      "benchmark": 1.2326,
+      "drawdown": -0.0115
+    },
+    {
+      "date": "2025-06-17",
+      "strategy": 1.1369,
+      "benchmark": 1.2416,
+      "drawdown": -0.002
+    },
+    {
+      "date": "2025-06-18",
+      "strategy": 1.1435,
+      "benchmark": 1.2497,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-06-19",
+      "strategy": 1.1346,
+      "benchmark": 1.23,
+      "drawdown": -0.0078
+    },
+    {
+      "date": "2025-06-20",
+      "strategy": 1.1365,
+      "benchmark": 1.2323,
+      "drawdown": -0.0061
+    },
+    {
       "date": "2025-06-23",
-      "strategy": 1.1971,
+      "strategy": 1.1466,
       "benchmark": 1.2148,
-      "drawdown": -0.0307
+      "drawdown": 0.0
     },
     {
       "date": "2025-06-24",
-      "strategy": 1.2271,
+      "strategy": 1.177,
       "benchmark": 1.2403,
-      "drawdown": -0.0064
+      "drawdown": 0.0
     },
     {
       "date": "2025-06-25",
-      "strategy": 1.252,
+      "strategy": 1.1898,
       "benchmark": 1.2538,
       "drawdown": 0.0
     },
     {
       "date": "2025-06-26",
-      "strategy": 1.2381,
+      "strategy": 1.1773,
       "benchmark": 1.2573,
-      "drawdown": -0.0112
+      "drawdown": -0.0106
     },
     {
       "date": "2025-06-27",
-      "strategy": 1.2405,
+      "strategy": 1.1758,
       "benchmark": 1.2622,
-      "drawdown": -0.0092
+      "drawdown": -0.0118
     },
     {
       "date": "2025-06-30",
-      "strategy": 1.2252,
+      "strategy": 1.1613,
       "benchmark": 1.2441,
-      "drawdown": -0.0215
+      "drawdown": -0.024
     },
     {
       "date": "2025-07-01",
-      "strategy": 1.2381,
+      "strategy": 1.1736,
       "benchmark": 1.2607,
-      "drawdown": -0.0111
+      "drawdown": -0.0137
     },
     {
       "date": "2025-07-02",
-      "strategy": 1.2486,
+      "strategy": 1.1835,
       "benchmark": 1.2621,
-      "drawdown": -0.0028
+      "drawdown": -0.0054
     },
     {
       "date": "2025-07-03",
-      "strategy": 1.2691,
+      "strategy": 1.2029,
       "benchmark": 1.2696,
       "drawdown": 0.0
     },
     {
       "date": "2025-07-04",
-      "strategy": 1.2601,
+      "strategy": 1.1944,
       "benchmark": 1.2604,
       "drawdown": -0.0071
     },
     {
       "date": "2025-07-07",
-      "strategy": 1.2545,
+      "strategy": 1.1858,
       "benchmark": 1.2537,
-      "drawdown": -0.0115
+      "drawdown": -0.0142
     },
     {
       "date": "2025-07-08",
-      "strategy": 1.2491,
+      "strategy": 1.1832,
       "benchmark": 1.25,
-      "drawdown": -0.0158
+      "drawdown": -0.0164
     },
     {
       "date": "2025-07-09",
-      "strategy": 1.2558,
+      "strategy": 1.2018,
       "benchmark": 1.2592,
-      "drawdown": -0.0105
+      "drawdown": -0.0009
     },
     {
       "date": "2025-07-10",
-      "strategy": 1.2561,
+      "strategy": 1.2128,
       "benchmark": 1.2685,
-      "drawdown": -0.0102
+      "drawdown": 0.0
     },
     {
       "date": "2025-07-11",
-      "strategy": 1.256,
+      "strategy": 1.2161,
       "benchmark": 1.2717,
-      "drawdown": -0.0104
+      "drawdown": 0.0
     },
     {
       "date": "2025-07-14",
-      "strategy": 1.2551,
+      "strategy": 1.2166,
       "benchmark": 1.2641,
-      "drawdown": -0.0111
+      "drawdown": 0.0
     },
     {
       "date": "2025-07-15",
-      "strategy": 1.2693,
+      "strategy": 1.2262,
       "benchmark": 1.2765,
       "drawdown": 0.0
     },
     {
       "date": "2025-07-16",
-      "strategy": 1.2725,
+      "strategy": 1.2316,
       "benchmark": 1.2881,
       "drawdown": 0.0
     },
     {
       "date": "2025-07-17",
-      "strategy": 1.2731,
+      "strategy": 1.2283,
       "benchmark": 1.292,
-      "drawdown": 0.0
+      "drawdown": -0.0027
     },
     {
       "date": "2025-07-18",
-      "strategy": 1.2828,
+      "strategy": 1.2335,
       "benchmark": 1.3071,
       "drawdown": 0.0
     },
     {
       "date": "2025-07-21",
-      "strategy": 1.2774,
+      "strategy": 1.2282,
       "benchmark": 1.3047,
-      "drawdown": -0.0042
+      "drawdown": -0.0043
     },
     {
       "date": "2025-07-22",
-      "strategy": 1.2576,
+      "strategy": 1.2113,
       "benchmark": 1.285,
-      "drawdown": -0.0196
+      "drawdown": -0.018
     },
     {
       "date": "2025-07-23",
-      "strategy": 1.2745,
+      "strategy": 1.2255,
       "benchmark": 1.3035,
       "drawdown": -0.0065
     },
     {
       "date": "2025-07-24",
-      "strategy": 1.2908,
+      "strategy": 1.229,
       "benchmark": 1.3066,
-      "drawdown": 0.0
+      "drawdown": -0.0036
     },
     {
       "date": "2025-07-25",
-      "strategy": 1.2868,
+      "strategy": 1.2245,
       "benchmark": 1.306,
-      "drawdown": -0.0031
+      "drawdown": -0.0073
     },
     {
       "date": "2025-07-28",
-      "strategy": 1.2803,
+      "strategy": 1.2164,
       "benchmark": 1.3088,
-      "drawdown": -0.0082
+      "drawdown": -0.0139
     },
     {
       "date": "2025-07-29",
-      "strategy": 1.2591,
+      "strategy": 1.1993,
       "benchmark": 1.2969,
-      "drawdown": -0.0246
+      "drawdown": -0.0277
     },
     {
       "date": "2025-07-30",
-      "strategy": 1.2625,
+      "strategy": 1.208,
       "benchmark": 1.3115,
-      "drawdown": -0.022
+      "drawdown": -0.0207
     },
     {
       "date": "2025-07-31",
-      "strategy": 1.2709,
+      "strategy": 1.2058,
       "benchmark": 1.316,
-      "drawdown": -0.0154
+      "drawdown": -0.0225
     },
     {
       "date": "2025-08-04",
-      "strategy": 1.2746,
+      "strategy": 1.2188,
       "benchmark": 1.3129,
-      "drawdown": -0.0126
+      "drawdown": -0.0119
     },
     {
       "date": "2025-08-05",
-      "strategy": 1.2744,
+      "strategy": 1.2178,
       "benchmark": 1.3287,
-      "drawdown": -0.0127
+      "drawdown": -0.0128
     },
     {
       "date": "2025-08-06",
-      "strategy": 1.2674,
+      "strategy": 1.211,
       "benchmark": 1.3167,
       "drawdown": -0.0182
     },
     {
       "date": "2025-08-07",
-      "strategy": 1.2927,
+      "strategy": 1.2352,
       "benchmark": 1.348,
       "drawdown": 0.0
     },
     {
       "date": "2025-08-08",
-      "strategy": 1.3631,
+      "strategy": 1.3025,
       "benchmark": 1.3489,
       "drawdown": 0.0
     },
     {
       "date": "2025-08-11",
-      "strategy": 1.3952,
+      "strategy": 1.3331,
       "benchmark": 1.3554,
       "drawdown": 0.0
     },
     {
       "date": "2025-08-12",
-      "strategy": 1.3803,
+      "strategy": 1.3243,
       "benchmark": 1.3566,
-      "drawdown": -0.0107
+      "drawdown": -0.0066
     },
     {
       "date": "2025-08-13",
-      "strategy": 1.3673,
+      "strategy": 1.3354,
       "benchmark": 1.3685,
-      "drawdown": -0.02
+      "drawdown": 0.0
     },
     {
       "date": "2025-08-14",
-      "strategy": 1.3537,
+      "strategy": 1.3266,
       "benchmark": 1.3611,
-      "drawdown": -0.0297
+      "drawdown": -0.0066
     },
     {
       "date": "2025-08-15",
-      "strategy": 1.3443,
+      "strategy": 1.3327,
       "benchmark": 1.3665,
-      "drawdown": -0.0365
+      "drawdown": -0.002
     },
     {
       "date": "2025-08-18",
-      "strategy": 1.3653,
+      "strategy": 1.3599,
       "benchmark": 1.3749,
-      "drawdown": -0.0214
+      "drawdown": 0.0
     },
     {
       "date": "2025-08-19",
-      "strategy": 1.3457,
+      "strategy": 1.3387,
       "benchmark": 1.3676,
-      "drawdown": -0.0355
+      "drawdown": -0.0156
     },
     {
       "date": "2025-08-20",
-      "strategy": 1.3029,
+      "strategy": 1.3008,
       "benchmark": 1.3267,
-      "drawdown": -0.0661
+      "drawdown": -0.0435
     },
     {
       "date": "2025-08-21",
-      "strategy": 1.3143,
+      "strategy": 1.3163,
       "benchmark": 1.3456,
-      "drawdown": -0.058
+      "drawdown": -0.032
     },
     {
       "date": "2025-08-22",
-      "strategy": 1.3059,
+      "strategy": 1.3012,
       "benchmark": 1.3345,
-      "drawdown": -0.064
+      "drawdown": -0.0432
     },
     {
       "date": "2025-08-25",
-      "strategy": 1.3339,
+      "strategy": 1.3312,
       "benchmark": 1.3633,
-      "drawdown": -0.044
+      "drawdown": -0.0211
     },
     {
       "date": "2025-08-26",
-      "strategy": 1.3262,
+      "strategy": 1.3268,
       "benchmark": 1.3649,
-      "drawdown": -0.0494
+      "drawdown": -0.0244
     },
     {
       "date": "2025-08-27",
-      "strategy": 1.3327,
+      "strategy": 1.3367,
       "benchmark": 1.377,
-      "drawdown": -0.0448
+      "drawdown": -0.0171
     },
     {
       "date": "2025-08-28",
       "strategy": 1.3164,
       "benchmark": 1.361,
-      "drawdown": -0.0564
+      "drawdown": -0.032
     },
     {
       "date": "2025-08-29",
-      "strategy": 1.3128,
+      "strategy": 1.3157,
       "benchmark": 1.3608,
-      "drawdown": -0.059
+      "drawdown": -0.0325
     },
     {
       "date": "2025-09-01",
-      "strategy": 1.2665,
+      "strategy": 1.2723,
       "benchmark": 1.3518,
-      "drawdown": -0.0922
+      "drawdown": -0.0644
     },
     {
       "date": "2025-09-02",
-      "strategy": 1.2592,
+      "strategy": 1.2612,
       "benchmark": 1.3487,
-      "drawdown": -0.0974
+      "drawdown": -0.0725
     },
     {
       "date": "2025-09-03",
-      "strategy": 1.259,
+      "strategy": 1.2592,
       "benchmark": 1.3534,
-      "drawdown": -0.0976
+      "drawdown": -0.074
     },
     {
       "date": "2025-09-04",
-      "strategy": 1.2517,
+      "strategy": 1.2506,
       "benchmark": 1.3579,
-      "drawdown": -0.1028
+      "drawdown": -0.0804
     },
     {
       "date": "2025-09-05",
-      "strategy": 1.2821,
+      "strategy": 1.2737,
       "benchmark": 1.3755,
-      "drawdown": -0.081
+      "drawdown": -0.0634
     },
     {
       "date": "2025-09-08",
-      "strategy": 1.2854,
+      "strategy": 1.277,
       "benchmark": 1.3785,
-      "drawdown": -0.0787
+      "drawdown": -0.0609
     },
     {
       "date": "2025-09-09",
-      "strategy": 1.305,
+      "strategy": 1.292,
       "benchmark": 1.3958,
-      "drawdown": -0.0646
+      "drawdown": -0.0499
     },
     {
       "date": "2025-09-10",
-      "strategy": 1.3438,
+      "strategy": 1.3207,
       "benchmark": 1.4147,
-      "drawdown": -0.0368
+      "drawdown": -0.0289
     },
     {
       "date": "2025-09-11",
-      "strategy": 1.3688,
+      "strategy": 1.3512,
       "benchmark": 1.416,
-      "drawdown": -0.0189
+      "drawdown": -0.0064
     },
     {
       "date": "2025-09-12",
-      "strategy": 1.3851,
+      "strategy": 1.3643,
       "benchmark": 1.4306,
-      "drawdown": -0.0072
+      "drawdown": 0.0
     },
     {
       "date": "2025-09-15",
-      "strategy": 1.3704,
+      "strategy": 1.3455,
       "benchmark": 1.424,
-      "drawdown": -0.0178
+      "drawdown": -0.0138
     },
     {
       "date": "2025-09-16",
-      "strategy": 1.3555,
+      "strategy": 1.3314,
       "benchmark": 1.4393,
-      "drawdown": -0.0284
+      "drawdown": -0.0242
     },
     {
       "date": "2025-09-17",
-      "strategy": 1.3665,
+      "strategy": 1.3451,
       "benchmark": 1.4285,
-      "drawdown": -0.0205
+      "drawdown": -0.0141
     },
     {
       "date": "2025-09-18",
-      "strategy": 1.3762,
+      "strategy": 1.3581,
       "benchmark": 1.4471,
-      "drawdown": -0.0136
+      "drawdown": -0.0046
     },
     {
       "date": "2025-09-19",
-      "strategy": 1.377,
+      "strategy": 1.3699,
       "benchmark": 1.4364,
-      "drawdown": -0.013
+      "drawdown": 0.0
     },
     {
       "date": "2025-09-22",
-      "strategy": 1.3722,
+      "strategy": 1.3613,
       "benchmark": 1.4534,
-      "drawdown": -0.0165
+      "drawdown": -0.0063
     },
     {
       "date": "2025-09-23",
-      "strategy": 1.3743,
+      "strategy": 1.3633,
       "benchmark": 1.474,
-      "drawdown": -0.015
+      "drawdown": -0.0049
     },
     {
       "date": "2025-09-24",
-      "strategy": 1.3706,
+      "strategy": 1.3684,
       "benchmark": 1.4711,
-      "drawdown": -0.0176
+      "drawdown": -0.0011
     },
     {
       "date": "2025-09-25",
-      "strategy": 1.3734,
+      "strategy": 1.3663,
       "benchmark": 1.4614,
-      "drawdown": -0.0156
+      "drawdown": -0.0026
     },
     {
       "date": "2025-09-26",
-      "strategy": 1.3752,
+      "strategy": 1.3716,
       "benchmark": 1.4365,
-      "drawdown": -0.0143
+      "drawdown": 0.0
     },
     {
       "date": "2025-09-30",
-      "strategy": 1.4094,
+      "strategy": 1.4051,
       "benchmark": 1.45,
       "drawdown": 0.0
     },
     {
       "date": "2025-10-01",
-      "strategy": 1.3899,
+      "strategy": 1.3795,
       "benchmark": 1.4591,
-      "drawdown": -0.0138
+      "drawdown": -0.0182
     },
     {
       "date": "2025-10-02",
-      "strategy": 1.4159,
+      "strategy": 1.3946,
       "benchmark": 1.4813,
-      "drawdown": 0.0
+      "drawdown": -0.0075
     },
     {
       "date": "2025-10-03",
-      "strategy": 1.4289,
+      "strategy": 1.4059,
       "benchmark": 1.5028,
       "drawdown": 0.0
     },
     {
       "date": "2025-10-07",
-      "strategy": 1.4535,
+      "strategy": 1.4266,
       "benchmark": 1.5281,
       "drawdown": 0.0
     },
     {
       "date": "2025-10-08",
-      "strategy": 1.446,
+      "strategy": 1.4244,
       "benchmark": 1.5198,
-      "drawdown": -0.0052
+      "drawdown": -0.0015
     },
     {
       "date": "2025-10-09",
-      "strategy": 1.4172,
+      "strategy": 1.4083,
       "benchmark": 1.5332,
-      "drawdown": -0.025
+      "drawdown": -0.0128
     },
     {
       "date": "2025-10-13",
-      "strategy": 1.4052,
+      "strategy": 1.3973,
       "benchmark": 1.5119,
-      "drawdown": -0.0332
+      "drawdown": -0.0205
     },
     {
       "date": "2025-10-14",
-      "strategy": 1.3802,
+      "strategy": 1.3812,
       "benchmark": 1.5046,
-      "drawdown": -0.0505
+      "drawdown": -0.0318
     },
     {
       "date": "2025-10-15",
-      "strategy": 1.3872,
+      "strategy": 1.4018,
       "benchmark": 1.5317,
-      "drawdown": -0.0456
+      "drawdown": -0.0174
     },
     {
       "date": "2025-10-16",
-      "strategy": 1.4214,
+      "strategy": 1.4252,
       "benchmark": 1.5526,
-      "drawdown": -0.0221
+      "drawdown": -0.001
     },
     {
       "date": "2025-10-17",
-      "strategy": 1.4198,
+      "strategy": 1.4197,
       "benchmark": 1.5332,
-      "drawdown": -0.0232
+      "drawdown": -0.0048
     },
     {
       "date": "2025-10-20",
-      "strategy": 1.4633,
+      "strategy": 1.4605,
       "benchmark": 1.5549,
       "drawdown": 0.0
     },
     {
       "date": "2025-10-21",
-      "strategy": 1.46,
+      "strategy": 1.4639,
       "benchmark": 1.5585,
-      "drawdown": -0.0023
+      "drawdown": 0.0
     },
     {
       "date": "2025-10-22",
-      "strategy": 1.4513,
+      "strategy": 1.4541,
       "benchmark": 1.5527,
-      "drawdown": -0.0082
+      "drawdown": -0.0067
     },
     {
       "date": "2025-10-23",
-      "strategy": 1.4483,
+      "strategy": 1.4458,
       "benchmark": 1.5461,
-      "drawdown": -0.0102
+      "drawdown": -0.0124
     },
     {
       "date": "2025-10-27",
-      "strategy": 1.4408,
+      "strategy": 1.4393,
       "benchmark": 1.572,
-      "drawdown": -0.0154
+      "drawdown": -0.0168
     },
     {
       "date": "2025-10-28",
-      "strategy": 1.506,
+      "strategy": 1.5022,
       "benchmark": 1.5695,
       "drawdown": 0.0
     },
     {
       "date": "2025-10-29",
-      "strategy": 1.5203,
+      "strategy": 1.515,
       "benchmark": 1.5889,
       "drawdown": 0.0
     },
     {
       "date": "2025-10-30",
-      "strategy": 1.5647,
+      "strategy": 1.5643,
       "benchmark": 1.5885,
       "drawdown": 0.0
     },
     {
       "date": "2025-10-31",
-      "strategy": 1.6068,
+      "strategy": 1.6289,
       "benchmark": 1.5855,
       "drawdown": 0.0
     },
     {
       "date": "2025-11-03",
-      "strategy": 1.5778,
+      "strategy": 1.5994,
       "benchmark": 1.5912,
       "drawdown": -0.0181
     },
     {
       "date": "2025-11-04",
-      "strategy": 1.5621,
+      "strategy": 1.5835,
       "benchmark": 1.5789,
       "drawdown": -0.0278
     },
     {
       "date": "2025-11-05",
-      "strategy": 1.5497,
+      "strategy": 1.5709,
       "benchmark": 1.5565,
       "drawdown": -0.0356
     },
     {
       "date": "2025-11-06",
-      "strategy": 1.5696,
+      "strategy": 1.5911,
       "benchmark": 1.5667,
       "drawdown": -0.0232
     },
     {
       "date": "2025-11-07",
-      "strategy": 1.5291,
+      "strategy": 1.55,
       "benchmark": 1.5528,
       "drawdown": -0.0484
     },
     {
       "date": "2025-11-10",
-      "strategy": 1.5289,
+      "strategy": 1.5456,
       "benchmark": 1.5651,
-      "drawdown": -0.0485
+      "drawdown": -0.0511
     },
     {
       "date": "2025-11-11",
-      "strategy": 1.558,
+      "strategy": 1.5799,
       "benchmark": 1.5603,
-      "drawdown": -0.0304
+      "drawdown": -0.0301
     },
     {
       "date": "2025-11-12",
-      "strategy": 1.5554,
+      "strategy": 1.5819,
       "benchmark": 1.5694,
-      "drawdown": -0.032
+      "drawdown": -0.0289
     },
     {
       "date": "2025-11-13",
-      "strategy": 1.5686,
+      "strategy": 1.5907,
       "benchmark": 1.567,
-      "drawdown": -0.0238
+      "drawdown": -0.0234
     },
     {
       "date": "2025-11-14",
-      "strategy": 1.5328,
+      "strategy": 1.5499,
       "benchmark": 1.5385,
-      "drawdown": -0.0461
+      "drawdown": -0.0485
     },
     {
       "date": "2025-11-17",
-      "strategy": 1.5175,
+      "strategy": 1.5214,
       "benchmark": 1.5413,
-      "drawdown": -0.0556
+      "drawdown": -0.066
     },
     {
       "date": "2025-11-18",
-      "strategy": 1.4531,
+      "strategy": 1.4785,
       "benchmark": 1.5025,
-      "drawdown": -0.0957
+      "drawdown": -0.0923
     },
     {
       "date": "2025-11-19",
-      "strategy": 1.4396,
+      "strategy": 1.4723,
       "benchmark": 1.4926,
-      "drawdown": -0.1041
+      "drawdown": -0.0961
     },
     {
       "date": "2025-11-20",
-      "strategy": 1.4953,
+      "strategy": 1.5225,
       "benchmark": 1.5402,
-      "drawdown": -0.0694
+      "drawdown": -0.0653
     },
     {
       "date": "2025-11-21",
-      "strategy": 1.4272,
+      "strategy": 1.4659,
       "benchmark": 1.4845,
-      "drawdown": -0.1118
+      "drawdown": -0.1001
     },
     {
       "date": "2025-11-24",
-      "strategy": 1.427,
+      "strategy": 1.4653,
       "benchmark": 1.4884,
-      "drawdown": -0.1119
+      "drawdown": -0.1004
     },
     {
       "date": "2025-11-25",
-      "strategy": 1.4616,
+      "strategy": 1.5022,
       "benchmark": 1.5113,
-      "drawdown": -0.0904
+      "drawdown": -0.0778
     },
     {
       "date": "2025-11-26",
-      "strategy": 1.495,
+      "strategy": 1.5325,
       "benchmark": 1.5392,
-      "drawdown": -0.0696
+      "drawdown": -0.0592
     },
     {
       "date": "2025-11-27",
-      "strategy": 1.5104,
+      "strategy": 1.5393,
       "benchmark": 1.5474,
-      "drawdown": -0.06
+      "drawdown": -0.055
     },
     {
       "date": "2025-11-28",
-      "strategy": 1.5057,
+      "strategy": 1.5349,
       "benchmark": 1.5514,
-      "drawdown": -0.063
+      "drawdown": -0.0577
     },
     {
       "date": "2025-12-01",
-      "strategy": 1.4988,
+      "strategy": 1.5364,
       "benchmark": 1.5355,
-      "drawdown": -0.0672
+      "drawdown": -0.0567
     },
     {
       "date": "2025-12-02",
-      "strategy": 1.5068,
+      "strategy": 1.5419,
       "benchmark": 1.5479,
-      "drawdown": -0.0622
+      "drawdown": -0.0534
     },
     {
       "date": "2025-12-03",
-      "strategy": 1.5102,
+      "strategy": 1.5453,
       "benchmark": 1.5608,
-      "drawdown": -0.0602
+      "drawdown": -0.0513
     },
     {
       "date": "2025-12-04",
-      "strategy": 1.5254,
+      "strategy": 1.5609,
       "benchmark": 1.5609,
-      "drawdown": -0.0507
+      "drawdown": -0.0417
     },
     {
       "date": "2025-12-05",
-      "strategy": 1.5463,
+      "strategy": 1.5747,
       "benchmark": 1.5713,
-      "drawdown": -0.0377
+      "drawdown": -0.0333
     },
     {
       "date": "2025-12-08",
-      "strategy": 1.5339,
+      "strategy": 1.5707,
       "benchmark": 1.5894,
-      "drawdown": -0.0454
+      "drawdown": -0.0357
     },
     {
       "date": "2025-12-09",
-      "strategy": 1.5344,
+      "strategy": 1.578,
       "benchmark": 1.5826,
-      "drawdown": -0.0451
+      "drawdown": -0.0313
     },
     {
       "date": "2025-12-10",
-      "strategy": 1.5469,
+      "strategy": 1.5894,
       "benchmark": 1.5949,
-      "drawdown": -0.0373
+      "drawdown": -0.0242
     },
     {
       "date": "2025-12-11",
-      "strategy": 1.5432,
+      "strategy": 1.5841,
       "benchmark": 1.5738,
-      "drawdown": -0.0396
+      "drawdown": -0.0275
     },
     {
       "date": "2025-12-12",
-      "strategy": 1.5501,
+      "strategy": 1.5997,
       "benchmark": 1.5835,
-      "drawdown": -0.0353
+      "drawdown": -0.0179
     },
     {
       "date": "2025-12-15",
-      "strategy": 1.5879,
+      "strategy": 1.6348,
       "benchmark": 1.5649,
-      "drawdown": -0.0118
+      "drawdown": 0.0
     },
     {
       "date": "2025-12-16",
-      "strategy": 1.5667,
+      "strategy": 1.6153,
       "benchmark": 1.5464,
-      "drawdown": -0.025
+      "drawdown": -0.0119
     },
     {
       "date": "2025-12-17",
-      "strategy": 1.6019,
+      "strategy": 1.6583,
       "benchmark": 1.5457,
-      "drawdown": -0.0031
+      "drawdown": 0.0
     },
     {
       "date": "2025-12-18",
-      "strategy": 1.5976,
+      "strategy": 1.6544,
       "benchmark": 1.5425,
-      "drawdown": -0.0057
+      "drawdown": -0.0024
     },
     {
       "date": "2025-12-19",
-      "strategy": 1.6104,
+      "strategy": 1.6726,
       "benchmark": 1.5553,
       "drawdown": 0.0
     },
     {
       "date": "2025-12-22",
-      "strategy": 1.6134,
+      "strategy": 1.6825,
       "benchmark": 1.5808,
       "drawdown": 0.0
     },
     {
       "date": "2025-12-23",
-      "strategy": 1.6111,
+      "strategy": 1.6822,
       "benchmark": 1.5898,
-      "drawdown": -0.0014
+      "drawdown": -0.0002
     },
     {
       "date": "2025-12-24",
-      "strategy": 1.6186,
+      "strategy": 1.692,
       "benchmark": 1.5933,
       "drawdown": 0.0
     },
     {
       "date": "2025-12-26",
-      "strategy": 1.6224,
+      "strategy": 1.6914,
       "benchmark": 1.6036,
-      "drawdown": 0.0
+      "drawdown": -0.0004
     },
     {
       "date": "2025-12-29",
-      "strategy": 1.6747,
+      "strategy": 1.7415,
       "benchmark": 1.6179,
       "drawdown": 0.0
     },
     {
       "date": "2025-12-30",
-      "strategy": 1.6722,
+      "strategy": 1.7373,
       "benchmark": 1.6121,
-      "drawdown": -0.0014
+      "drawdown": -0.0024
     },
     {
       "date": "2025-12-31",
-      "strategy": 1.679,
+      "strategy": 1.7514,
       "benchmark": 1.6265,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-02",
-      "strategy": 1.7203,
+      "strategy": 1.7985,
       "benchmark": 1.6482,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-05",
-      "strategy": 1.7074,
+      "strategy": 1.7829,
       "benchmark": 1.6906,
-      "drawdown": -0.0075
+      "drawdown": -0.0087
     },
     {
       "date": "2026-01-06",
-      "strategy": 1.7121,
+      "strategy": 1.793,
       "benchmark": 1.7171,
-      "drawdown": -0.0048
+      "drawdown": -0.0031
     },
     {
       "date": "2026-01-07",
-      "strategy": 1.7226,
+      "strategy": 1.8041,
       "benchmark": 1.7091,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-08",
-      "strategy": 1.7082,
+      "strategy": 1.789,
       "benchmark": 1.7049,
       "drawdown": -0.0084
     },
     {
       "date": "2026-01-09",
-      "strategy": 1.7195,
+      "strategy": 1.8008,
       "benchmark": 1.7009,
       "drawdown": -0.0018
     },
     {
       "date": "2026-01-12",
-      "strategy": 1.7189,
+      "strategy": 1.8002,
       "benchmark": 1.7166,
       "drawdown": -0.0021
     },
     {
       "date": "2026-01-13",
-      "strategy": 1.714,
+      "strategy": 1.795,
       "benchmark": 1.7244,
       "drawdown": -0.005
     },
     {
       "date": "2026-01-14",
-      "strategy": 1.698,
+      "strategy": 1.7673,
       "benchmark": 1.7376,
-      "drawdown": -0.0143
+      "drawdown": -0.0204
     },
     {
       "date": "2026-01-15",
-      "strategy": 1.6814,
+      "strategy": 1.7791,
       "benchmark": 1.7302,
-      "drawdown": -0.0239
+      "drawdown": -0.0138
     },
     {
       "date": "2026-01-16",
-      "strategy": 1.7342,
+      "strategy": 1.8232,
       "benchmark": 1.7638,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-19",
-      "strategy": 1.7578,
+      "strategy": 1.8631,
       "benchmark": 1.7768,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-20",
-      "strategy": 1.791,
+      "strategy": 1.8887,
       "benchmark": 1.7835,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-21",
-      "strategy": 1.7673,
+      "strategy": 1.8688,
       "benchmark": 1.7547,
-      "drawdown": -0.0132
+      "drawdown": -0.0105
     },
     {
       "date": "2026-01-22",
-      "strategy": 1.8013,
+      "strategy": 1.898,
       "benchmark": 1.7827,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-23",
-      "strategy": 1.8363,
+      "strategy": 1.937,
       "benchmark": 1.7948,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-26",
-      "strategy": 1.8294,
+      "strategy": 1.9259,
       "benchmark": 1.8006,
-      "drawdown": -0.0038
+      "drawdown": -0.0057
     },
     {
       "date": "2026-01-27",
-      "strategy": 1.8518,
+      "strategy": 1.9383,
       "benchmark": 1.8149,
       "drawdown": 0.0
     },
     {
       "date": "2026-01-28",
-      "strategy": 1.8198,
+      "strategy": 1.918,
       "benchmark": 1.8421,
-      "drawdown": -0.0172
+      "drawdown": -0.0105
     },
     {
       "date": "2026-01-29",
-      "strategy": 1.7561,
+      "strategy": 1.8271,
       "benchmark": 1.8271,
-      "drawdown": -0.0517
+      "drawdown": -0.0574
     },
     {
       "date": "2026-01-30",
-      "strategy": 1.6615,
+      "strategy": 1.7338,
       "benchmark": 1.8006,
-      "drawdown": -0.1027
+      "drawdown": -0.1055
     },
     {
       "date": "2026-02-02",
-      "strategy": 1.6414,
+      "strategy": 1.7178,
       "benchmark": 1.7759,
-      "drawdown": -0.1136
+      "drawdown": -0.1138
     },
     {
       "date": "2026-02-03",
-      "strategy": 1.6818,
+      "strategy": 1.7621,
       "benchmark": 1.808,
-      "drawdown": -0.0918
+      "drawdown": -0.0909
     },
     {
       "date": "2026-02-04",
-      "strategy": 1.7033,
+      "strategy": 1.795,
       "benchmark": 1.8133,
-      "drawdown": -0.0802
+      "drawdown": -0.074
     },
     {
       "date": "2026-02-05",
-      "strategy": 1.6594,
+      "strategy": 1.7429,
       "benchmark": 1.7858,
-      "drawdown": -0.1039
+      "drawdown": -0.1008
     },
     {
       "date": "2026-02-06",
-      "strategy": 1.6427,
+      "strategy": 1.7092,
       "benchmark": 1.7848,
-      "drawdown": -0.1129
+      "drawdown": -0.1182
     },
     {
       "date": "2026-02-09",
-      "strategy": 1.6732,
+      "strategy": 1.752,
       "benchmark": 1.8197,
-      "drawdown": -0.0965
+      "drawdown": -0.0961
     },
     {
       "date": "2026-02-10",
-      "strategy": 1.6929,
+      "strategy": 1.7674,
       "benchmark": 1.8573,
-      "drawdown": -0.0858
+      "drawdown": -0.0882
     },
     {
       "date": "2026-02-11",
-      "strategy": 1.6921,
+      "strategy": 1.7696,
       "benchmark": 1.8872,
-      "drawdown": -0.0862
+      "drawdown": -0.087
     },
     {
       "date": "2026-02-23",
-      "strategy": 1.704,
+      "strategy": 1.7871,
       "benchmark": 1.8966,
-      "drawdown": -0.0798
+      "drawdown": -0.078
     },
     {
       "date": "2026-02-24",
-      "strategy": 1.7168,
+      "strategy": 1.7968,
       "benchmark": 1.9487,
-      "drawdown": -0.0729
+      "drawdown": -0.073
     },
     {
       "date": "2026-02-25",
-      "strategy": 1.7384,
+      "strategy": 1.8218,
       "benchmark": 1.9887,
-      "drawdown": -0.0612
+      "drawdown": -0.0601
     },
     {
       "date": "2026-02-26",
-      "strategy": 1.7635,
+      "strategy": 1.8494,
       "benchmark": 1.9888,
-      "drawdown": -0.0476
+      "drawdown": -0.0459
     },
     {
       "date": "2026-03-02",
-      "strategy": 1.7475,
+      "strategy": 1.8324,
       "benchmark": 1.9708,
-      "drawdown": -0.0563
+      "drawdown": -0.0547
     },
     {
       "date": "2026-03-03",
-      "strategy": 1.7393,
+      "strategy": 1.8208,
       "benchmark": 1.9275,
-      "drawdown": -0.0608
+      "drawdown": -0.0607
     },
     {
       "date": "2026-03-04",
-      "strategy": 1.6511,
+      "strategy": 1.7461,
       "benchmark": 1.8436,
-      "drawdown": -0.1083
+      "drawdown": -0.0991
     },
     {
       "date": "2026-03-05",
-      "strategy": 1.6852,
+      "strategy": 1.7691,
       "benchmark": 1.891,
-      "drawdown": -0.0899
+      "drawdown": -0.0873
     },
     {
       "date": "2026-03-06",
-      "strategy": 1.6741,
+      "strategy": 1.7687,
       "benchmark": 1.8868,
-      "drawdown": -0.096
+      "drawdown": -0.0875
     },
     {
       "date": "2026-03-09",
-      "strategy": 1.705,
+      "strategy": 1.8098,
       "benchmark": 1.8032,
-      "drawdown": -0.0793
+      "drawdown": -0.0663
     },
     {
       "date": "2026-03-10",
-      "strategy": 1.7305,
+      "strategy": 1.8556,
       "benchmark": 1.8404,
-      "drawdown": -0.0655
+      "drawdown": -0.0427
     },
     {
       "date": "2026-03-11",
-      "strategy": 1.7716,
+      "strategy": 1.91,
       "benchmark": 1.9157,
-      "drawdown": -0.0433
+      "drawdown": -0.0146
     },
     {
       "date": "2026-03-12",
-      "strategy": 1.7687,
+      "strategy": 1.8975,
       "benchmark": 1.8858,
-      "drawdown": -0.0449
+      "drawdown": -0.021
     },
     {
       "date": "2026-03-13",
-      "strategy": 1.7384,
+      "strategy": 1.8805,
       "benchmark": 1.8756,
-      "drawdown": -0.0612
+      "drawdown": -0.0298
     },
     {
       "date": "2026-03-16",
-      "strategy": 1.7254,
+      "strategy": 1.8588,
       "benchmark": 1.8724,
-      "drawdown": -0.0682
+      "drawdown": -0.0411
     },
     {
       "date": "2026-03-17",
-      "strategy": 1.743,
+      "strategy": 1.898,
       "benchmark": 1.9001,
-      "drawdown": -0.0587
+      "drawdown": -0.0208
     },
     {
       "date": "2026-03-18",
-      "strategy": 1.7541,
+      "strategy": 1.9469,
       "benchmark": 1.9289,
-      "drawdown": -0.0527
+      "drawdown": 0.0
     },
     {
       "date": "2026-03-19",
-      "strategy": 1.7124,
+      "strategy": 1.9,
       "benchmark": 1.8919,
-      "drawdown": -0.0753
+      "drawdown": -0.0241
     },
     {
       "date": "2026-03-20",
-      "strategy": 1.7145,
+      "strategy": 1.913,
       "benchmark": 1.8837,
-      "drawdown": -0.0741
+      "drawdown": -0.0174
     },
     {
       "date": "2026-03-23",
-      "strategy": 1.7119,
+      "strategy": 1.9078,
       "benchmark": 1.8376,
-      "drawdown": -0.0755
+      "drawdown": -0.0201
     },
     {
       "date": "2026-03-24",
-      "strategy": 1.7206,
+      "strategy": 1.9166,
       "benchmark": 1.8314,
-      "drawdown": -0.0708
+      "drawdown": -0.0155
     },
     {
       "date": "2026-03-25",
-      "strategy": 1.7485,
+      "strategy": 1.9413,
       "benchmark": 1.8778,
-      "drawdown": -0.0558
+      "drawdown": -0.0029
     },
     {
       "date": "2026-03-26",
-      "strategy": 1.7352,
+      "strategy": 1.919,
       "benchmark": 1.8721,
-      "drawdown": -0.063
+      "drawdown": -0.0143
     },
     {
       "date": "2026-03-27",
-      "strategy": 1.7295,
+      "strategy": 1.9127,
       "benchmark": 1.8595,
-      "drawdown": -0.066
+      "drawdown": -0.0175
     },
     {
       "date": "2026-03-30",
-      "strategy": 1.7237,
+      "strategy": 1.9023,
       "benchmark": 1.8261,
-      "drawdown": -0.0692
+      "drawdown": -0.0229
     },
     {
       "date": "2026-03-31",
-      "strategy": 1.6807,
+      "strategy": 1.8505,
       "benchmark": 1.7815,
-      "drawdown": -0.0924
+      "drawdown": -0.0495
     },
     {
       "date": "2026-04-01",
-      "strategy": 1.7541,
+      "strategy": 1.9187,
       "benchmark": 1.863,
-      "drawdown": -0.0527
+      "drawdown": -0.0144
     },
     {
       "date": "2026-04-02",
-      "strategy": 1.7191,
+      "strategy": 1.8941,
       "benchmark": 1.8292,
-      "drawdown": -0.0716
+      "drawdown": -0.0271
     },
     {
       "date": "2026-04-07",
-      "strategy": 1.7563,
+      "strategy": 1.9399,
       "benchmark": 1.8661,
-      "drawdown": -0.0515
+      "drawdown": -0.0036
     },
     {
       "date": "2026-04-08",
-      "strategy": 1.7957,
+      "strategy": 1.9793,
       "benchmark": 1.9521,
-      "drawdown": -0.0303
+      "drawdown": 0.0
     },
     {
       "date": "2026-04-09",
-      "strategy": 1.8049,
+      "strategy": 1.9822,
       "benchmark": 1.9577,
-      "drawdown": -0.0253
+      "drawdown": 0.0
     },
     {
       "date": "2026-04-10",
-      "strategy": 1.872,
+      "strategy": 2.0161,
       "benchmark": 1.9889,
       "drawdown": 0.0
     },
     {
       "date": "2026-04-13",
-      "strategy": 1.8619,
+      "strategy": 2.0033,
       "benchmark": 1.9912,
-      "drawdown": -0.0054
+      "drawdown": -0.0064
     },
     {
       "date": "2026-04-14",
-      "strategy": 1.9001,
+      "strategy": 2.0274,
       "benchmark": 2.0383,
       "drawdown": 0.0
     },
     {
       "date": "2026-04-15",
-      "strategy": 1.9153,
+      "strategy": 2.0389,
       "benchmark": 2.0622,
       "drawdown": 0.0
     },
     {
       "date": "2026-04-16",
-      "strategy": 1.9344,
+      "strategy": 2.0589,
       "benchmark": 2.0852,
       "drawdown": 0.0
     },
     {
       "date": "2026-04-17",
-      "strategy": 1.9257,
+      "strategy": 2.05,
       "benchmark": 2.0668,
-      "drawdown": -0.0045
+      "drawdown": -0.0043
     },
     {
       "date": "2026-04-20",
-      "strategy": 1.9278,
+      "strategy": 2.0603,
       "benchmark": 2.0755,
-      "drawdown": -0.0034
+      "drawdown": 0.0
     },
     {
       "date": "2026-04-21",
-      "strategy": 1.9654,
+      "strategy": 2.1141,
       "benchmark": 2.1118,
       "drawdown": 0.0
     },
     {
       "date": "2026-04-22",
-      "strategy": 1.992,
+      "strategy": 2.114,
       "benchmark": 2.1271,
-      "drawdown": 0.0
+      "drawdown": -0.0001
     },
     {
       "date": "2026-04-23",
-      "strategy": 1.9311,
+      "strategy": 2.0957,
       "benchmark": 2.1179,
-      "drawdown": -0.0306
+      "drawdown": -0.0087
     },
     {
       "date": "2026-04-24",
-      "strategy": 2.0028,
+      "strategy": 2.2047,
       "benchmark": 2.1863,
       "drawdown": 0.0
     },
     {
       "date": "2026-04-27",
-      "strategy": 2.0409,
+      "strategy": 2.2381,
       "benchmark": 2.2247,
       "drawdown": 0.0
     },
     {
       "date": "2026-04-28",
-      "strategy": 1.99,
+      "strategy": 2.1737,
       "benchmark": 2.2194,
-      "drawdown": -0.0249
+      "drawdown": -0.0288
     },
     {
       "date": "2026-04-29",
-      "strategy": 1.9991,
+      "strategy": 2.2028,
       "benchmark": 2.2071,
-      "drawdown": -0.0205
+      "drawdown": -0.0158
     },
     {
       "date": "2026-04-30",
-      "strategy": 1.998,
+      "strategy": 2.2226,
       "benchmark": 2.186,
-      "drawdown": -0.021
+      "drawdown": -0.0069
     },
     {
       "date": "2026-05-04",
-      "strategy": 2.0455,
+      "strategy": 2.2988,
       "benchmark": 2.2859,
       "drawdown": 0.0
     },
     {
       "date": "2026-05-05",
-      "strategy": 2.0295,
+      "strategy": 2.2893,
       "benchmark": 2.2895,
-      "drawdown": -0.0078
+      "drawdown": -0.0042
     },
     {
       "date": "2026-05-06",
-      "strategy": 2.1469,
+      "strategy": 2.4014,
       "benchmark": 2.3102,
       "drawdown": 0.0
     },
     {
       "date": "2026-05-07",
-      "strategy": 2.1073,
+      "strategy": 2.3738,
       "benchmark": 2.3549,
-      "drawdown": -0.0184
+      "drawdown": -0.0115
     },
     {
       "date": "2026-05-08",
-      "strategy": 2.1592,
+      "strategy": 2.4616,
       "benchmark": 2.3363,
       "drawdown": 0.0
     },
     {
       "date": "2026-05-11",
-      "strategy": 2.2393,
+      "strategy": 2.5914,
       "benchmark": 2.3468,
       "drawdown": 0.0
     },
     {
       "date": "2026-05-12",
-      "strategy": 2.2499,
+      "strategy": 2.5921,
       "benchmark": 2.3529,
       "drawdown": 0.0
     },
     {
       "date": "2026-05-13",
-      "strategy": 2.2125,
+      "strategy": 2.4941,
       "benchmark": 2.3234,
-      "drawdown": -0.0166
+      "drawdown": -0.0378
     },
     {
       "date": "2026-05-14",
-      "strategy": 2.1741,
+      "strategy": 2.4207,
       "benchmark": 2.3446,
-      "drawdown": -0.0337
+      "drawdown": -0.0661
     },
     {
       "date": "2026-05-15",
-      "strategy": 2.09,
+      "strategy": 2.3293,
       "benchmark": 2.3121,
-      "drawdown": -0.0711
+      "drawdown": -0.1014
     },
     {
       "date": "2026-05-18",
-      "strategy": 2.1024,
+      "strategy": 2.3427,
       "benchmark": 2.2963,
-      "drawdown": -0.0656
+      "drawdown": -0.0962
     },
     {
       "date": "2026-05-19",
-      "strategy": 2.0038,
+      "strategy": 2.2342,
       "benchmark": 2.2561,
-      "drawdown": -0.1094
+      "drawdown": -0.1381
     },
     {
       "date": "2026-05-20",
-      "strategy": 2.0105,
+      "strategy": 2.25,
       "benchmark": 2.2474,
-      "drawdown": -0.1064
+      "drawdown": -0.132
     },
     {
       "date": "2026-05-21",
-      "strategy": 2.0408,
+      "strategy": 2.2695,
       "benchmark": 2.3231,
-      "drawdown": -0.0929
+      "drawdown": -0.1244
     },
     {
       "date": "2026-05-22",
-      "strategy": 2.0747,
+      "strategy": 2.3303,
       "benchmark": 2.3736,
-      "drawdown": -0.0779
+      "drawdown": -0.101
     },
     {
       "date": "2026-05-25",
-      "strategy": 2.1863,
+      "strategy": 2.4179,
       "benchmark": 2.4509,
-      "drawdown": -0.0282
+      "drawdown": -0.0672
     },
     {
       "date": "2026-05-26",
-      "strategy": 2.1976,
+      "strategy": 2.3806,
       "benchmark": 2.4442,
-      "drawdown": -0.0233
+      "drawdown": -0.0816
     },
     {
       "date": "2026-05-27",
-      "strategy": 2.2621,
+      "strategy": 2.3846,
       "benchmark": 2.4853,
-      "drawdown": 0.0
+      "drawdown": -0.08
     },
     {
       "date": "2026-05-28",
-      "strategy": 2.2058,
+      "strategy": 2.3661,
       "benchmark": 2.4505,
-      "drawdown": -0.0249
+      "drawdown": -0.0872
     },
     {
       "date": "2026-05-29",
-      "strategy": 2.2835,
+      "strategy": 2.4692,
       "benchmark": 2.512,
-      "drawdown": 0.0
+      "drawdown": -0.0474
     },
     {
       "date": "2026-06-01",
-      "strategy": 2.4092,
+      "strategy": 2.5941,
       "benchmark": 2.546,
       "drawdown": 0.0
     },
     {
       "date": "2026-06-02",
-      "strategy": 2.4297,
+      "strategy": 2.6648,
       "benchmark": 2.5583,
       "drawdown": 0.0
     },
     {
       "date": "2026-06-03",
-      "strategy": 2.483,
+      "strategy": 2.7348,
       "benchmark": 2.609,
       "drawdown": 0.0
     },
     {
       "date": "2026-06-04",
-      "strategy": 2.419,
+      "strategy": 2.6511,
       "benchmark": 2.5651,
-      "drawdown": -0.0258
+      "drawdown": -0.0306
     },
     {
       "date": "2026-06-05",
-      "strategy": 2.3879,
+      "strategy": 2.6261,
       "benchmark": 2.531,
-      "drawdown": -0.0383
+      "drawdown": -0.0398
     },
     {
       "date": "2026-06-08",
-      "strategy": 2.2656,
+      "strategy": 2.4736,
       "benchmark": 2.443,
-      "drawdown": -0.0876
+      "drawdown": -0.0955
     },
     {
       "date": "2026-06-09",
-      "strategy": 2.3028,
+      "strategy": 2.5066,
       "benchmark": 2.5104,
-      "drawdown": -0.0726
+      "drawdown": -0.0835
     },
     {
       "date": "2026-06-10",
-      "strategy": 2.2039,
+      "strategy": 2.3893,
       "benchmark": 2.4274,
-      "drawdown": -0.1124
+      "drawdown": -0.1263
     },
     {
       "date": "2026-06-11",
-      "strategy": 2.1672,
+      "strategy": 2.3513,
       "benchmark": 2.4231,
-      "drawdown": -0.1272
+      "drawdown": -0.1402
     },
     {
       "date": "2026-06-12",
-      "strategy": 2.1966,
+      "strategy": 2.3832,
       "benchmark": 2.4804,
-      "drawdown": -0.1154
+      "drawdown": -0.1286
     },
     {
       "date": "2026-06-15",
-      "strategy": 2.2044,
+      "strategy": 2.3916,
       "benchmark": 2.5493,
-      "drawdown": -0.1122
+      "drawdown": -0.1255
     },
     {
       "date": "2026-06-16",
-      "strategy": 2.1962,
+      "strategy": 2.3827,
       "benchmark": 2.5725,
-      "drawdown": -0.1155
+      "drawdown": -0.1287
     },
     {
       "date": "2026-06-17",
-      "strategy": 2.2326,
+      "strategy": 2.4223,
       "benchmark": 2.5763,
-      "drawdown": -0.1008
+      "drawdown": -0.1143
     },
     {
       "date": "2026-06-18",
-      "strategy": 2.1946,
+      "strategy": 2.3996,
       "benchmark": 2.6093,
-      "drawdown": -0.1161
+      "drawdown": -0.1226
     },
     {
       "date": "2026-06-22",
-      "strategy": 2.2258,
+      "strategy": 2.4454,
       "benchmark": 2.681,
-      "drawdown": -0.1036
+      "drawdown": -0.1058
     },
     {
       "date": "2026-06-23",
-      "strategy": 2.173,
+      "strategy": 2.3758,
       "benchmark": 2.645,
-      "drawdown": -0.1249
+      "drawdown": -0.1313
     },
     {
       "date": "2026-06-24",
-      "strategy": 2.1376,
+      "strategy": 2.3443,
       "benchmark": 2.5856,
-      "drawdown": -0.1391
+      "drawdown": -0.1428
     },
     {
       "date": "2026-06-25",
-      "strategy": 2.1274,
+      "strategy": 2.3303,
       "benchmark": 2.5975,
-      "drawdown": -0.1432
+      "drawdown": -0.1479
     },
     {
       "date": "2026-06-26",
-      "strategy": 2.0333,
+      "strategy": 2.2331,
       "benchmark": 2.503,
-      "drawdown": -0.1811
+      "drawdown": -0.1835
     },
     {
       "date": "2026-06-29",
-      "strategy": 2.0391,
+      "strategy": 2.2555,
       "benchmark": 2.527,
-      "drawdown": -0.1788
+      "drawdown": -0.1753
     },
     {
       "date": "2026-06-30",
-      "strategy": 2.0915,
+      "strategy": 2.3238,
       "benchmark": 2.5903,
-      "drawdown": -0.1577
+      "drawdown": -0.1503
     },
     {
       "date": "2026-07-01",
-      "strategy": 2.0946,
+      "strategy": 2.3372,
       "benchmark": 2.6404,
-      "drawdown": -0.1564
+      "drawdown": -0.1454
     },
     {
       "date": "2026-07-02",
-      "strategy": 2.1064,
+      "strategy": 2.3432,
       "benchmark": 2.625,
-      "drawdown": -0.1517
+      "drawdown": -0.1432
     },
     {
       "date": "2026-07-03",
-      "strategy": 2.1202,
+      "strategy": 2.3582,
       "benchmark": 2.627,
-      "drawdown": -0.1461
+      "drawdown": -0.1377
     },
     {
       "date": "2026-07-06",
-      "strategy": 2.1007,
+      "strategy": 2.3443,
       "benchmark": 2.6144,
-      "drawdown": -0.154
+      "drawdown": -0.1428
     },
     {
       "date": "2026-07-07",
-      "strategy": 1.9985,
+      "strategy": 2.2323,
       "benchmark": 2.5539,
-      "drawdown": -0.1951
+      "drawdown": -0.1838
     },
     {
       "date": "2026-07-08",
-      "strategy": 2.023,
+      "strategy": 2.2744,
       "benchmark": 2.5683,
-      "drawdown": -0.1853
+      "drawdown": -0.1683
     },
     {
       "date": "2026-07-09",
-      "strategy": 2.0231,
+      "strategy": 2.2808,
       "benchmark": 2.547,
-      "drawdown": -0.1852
+      "drawdown": -0.166
     },
     {
       "date": "2026-07-13",
-      "strategy": 1.9509,
+      "strategy": 2.2153,
       "benchmark": 2.5484,
-      "drawdown": -0.2143
+      "drawdown": -0.19
     },
     {
       "date": "2026-07-14",
-      "strategy": 1.8739,
+      "strategy": 2.1379,
       "benchmark": 2.5123,
-      "drawdown": -0.2453
+      "drawdown": -0.2183
     },
     {
       "date": "2026-07-15",
-      "strategy": 1.9353,
+      "strategy": 2.2059,
       "benchmark": 2.5625,
-      "drawdown": -0.2206
+      "drawdown": -0.1934
     },
     {
       "date": "2026-07-16",
-      "strategy": 1.9102,
+      "strategy": 2.1891,
       "benchmark": 2.5621,
-      "drawdown": -0.2307
+      "drawdown": -0.1996
     },
     {
       "date": "2026-07-17",
-      "strategy": 1.7783,
+      "strategy": 2.0584,
       "benchmark": 2.3963,
-      "drawdown": -0.2838
+      "drawdown": -0.2473
     },
     {
       "date": "2026-07-20",
-      "strategy": 1.7186,
+      "strategy": 1.9862,
       "benchmark": 2.3838,
-      "drawdown": -0.3079
+      "drawdown": -0.2737
     },
     {
       "date": "2026-07-21",
-      "strategy": 1.7951,
+      "strategy": 2.0912,
       "benchmark": 2.484,
-      "drawdown": -0.2771
+      "drawdown": -0.2354
     },
     {
       "date": "2026-07-22",
-      "strategy": 1.8185,
+      "strategy": 2.1611,
       "benchmark": 2.5173,
-      "drawdown": -0.2676
+      "drawdown": -0.2098
     },
     {
       "date": "2026-07-23",
-      "strategy": 1.7994,
+      "strategy": 2.1354,
       "benchmark": 2.5187,
-      "drawdown": -0.2753
+      "drawdown": -0.2192
     },
     {
       "date": "2026-07-24",
-      "strategy": 1.7267,
+      "strategy": 2.0387,
       "benchmark": 2.4515,
-      "drawdown": -0.3046
+      "drawdown": -0.2545
     },
     {
       "date": "2026-07-27",
-      "strategy": 1.7453,
+      "strategy": 2.0623,
       "benchmark": 2.4503,
-      "drawdown": -0.2971
+      "drawdown": -0.2459
     },
     {
       "date": "2026-07-28",
-      "strategy": 1.5859,
+      "strategy": 1.8739,
       "benchmark": 2.3363,
-      "drawdown": -0.3613
+      "drawdown": -0.3148
     },
     {
       "date": "2026-07-29",
-      "strategy": 1.459,
+      "strategy": 1.724,
       "benchmark": 2.2485,
-      "drawdown": -0.4124
+      "drawdown": -0.3696
     },
     {
       "date": "2026-07-30",
-      "strategy": 1.4679,
+      "strategy": 1.7344,
       "benchmark": 2.2425,
-      "drawdown": -0.4088
+      "drawdown": -0.3658
     },
     {
       "date": "2026-07-31",
-      "strategy": 1.6137,
+      "strategy": 1.9067,
       "benchmark": 2.4215,
-      "drawdown": -0.3501
+      "drawdown": -0.3028
     },
     {
       "date": "2026-08-03",
-      "strategy": 1.6235,
+      "strategy": 1.9183,
       "benchmark": 2.4364,
-      "drawdown": -0.3462
+      "drawdown": -0.2986
     },
     {
       "date": "2026-08-04",
-      "strategy": 1.627,
+      "strategy": 1.9225,
       "benchmark": 2.435,
-      "drawdown": -0.3447
+      "drawdown": -0.297
     },
     {
       "date": "2026-08-05",
-      "strategy": 1.6483,
+      "strategy": 1.9476,
       "benchmark": 2.5052,
-      "drawdown": -0.3362
-    },
-    {
-      "date": "2026-08-06",
-      "strategy": 1.6256,
-      "benchmark": 2.4932,
-      "drawdown": -0.3453
-    },
-    {
-      "date": "2026-08-07",
-      "strategy": 1.6264,
-      "benchmark": 2.4836,
-      "drawdown": -0.345
-    },
-    {
-      "date": "2026-08-10",
-      "strategy": 1.6304,
-      "benchmark": 2.523,
-      "drawdown": -0.3434
-    },
-    {
-      "date": "2026-08-11",
-      "strategy": 1.654,
-      "benchmark": 2.5338,
-      "drawdown": -0.3339
-    },
-    {
-      "date": "2026-08-12",
-      "strategy": 1.7044,
-      "benchmark": 2.5561,
-      "drawdown": -0.3136
-    },
-    {
-      "date": "2026-08-13",
-      "strategy": 1.7618,
-      "benchmark": 2.5844,
-      "drawdown": -0.2905
-    },
-    {
-      "date": "2026-08-14",
-      "strategy": 1.7823,
-      "benchmark": 2.5726,
-      "drawdown": -0.2822
-    },
-    {
-      "date": "2026-08-17",
-      "strategy": 1.7552,
-      "benchmark": 2.5752,
-      "drawdown": -0.2931
-    },
-    {
-      "date": "2026-08-18",
-      "strategy": 1.7277,
-      "benchmark": 2.5444,
-      "drawdown": -0.3042
-    },
-    {
-      "date": "2026-08-19",
-      "strategy": 1.7102,
-      "benchmark": 2.5113,
-      "drawdown": -0.3113
-    },
-    {
-      "date": "2026-08-20",
-      "strategy": 1.691,
-      "benchmark": 2.5233,
-      "drawdown": -0.319
-    },
-    {
-      "date": "2026-08-21",
-      "strategy": 1.7057,
-      "benchmark": 2.5396,
-      "drawdown": -0.3131
-    },
-    {
-      "date": "2026-08-24",
-      "strategy": 1.6942,
-      "benchmark": 2.5137,
-      "drawdown": -0.3177
-    },
-    {
-      "date": "2026-08-25",
-      "strategy": 1.7306,
-      "benchmark": 2.5366,
-      "drawdown": -0.303
-    },
-    {
-      "date": "2026-08-26",
-      "strategy": 1.7579,
-      "benchmark": 2.5738,
-      "drawdown": -0.292
-    },
-    {
-      "date": "2026-08-27",
-      "strategy": 1.7925,
-      "benchmark": 2.5818,
-      "drawdown": -0.2781
-    },
-    {
-      "date": "2026-08-28",
-      "strategy": 1.8074,
-      "benchmark": 2.6018,
-      "drawdown": -0.2721
-    },
-    {
-      "date": "2026-08-31",
-      "strategy": 1.838,
-      "benchmark": 2.5904,
-      "drawdown": -0.2598
-    },
-    {
-      "date": "2026-09-01",
-      "strategy": 1.8703,
-      "benchmark": 2.6365,
-      "drawdown": -0.2468
-    },
-    {
-      "date": "2026-09-02",
-      "strategy": 1.8402,
-      "benchmark": 2.5924,
-      "drawdown": -0.2589
-    },
-    {
-      "date": "2026-09-03",
-      "strategy": 1.8422,
-      "benchmark": 2.5752,
-      "drawdown": -0.2581
-    },
-    {
-      "date": "2026-09-04",
-      "strategy": 1.8787,
-      "benchmark": 2.6141,
-      "drawdown": -0.2434
-    },
-    {
-      "date": "2026-09-07",
-      "strategy": 1.8527,
-      "benchmark": 2.6577,
-      "drawdown": -0.2539
-    },
-    {
-      "date": "2026-09-08",
-      "strategy": 1.7961,
-      "benchmark": 2.6453,
-      "drawdown": -0.2767
-    },
-    {
-      "date": "2026-09-09",
-      "strategy": 1.8193,
-      "benchmark": 2.6497,
-      "drawdown": -0.2673
-    },
-    {
-      "date": "2026-09-10",
-      "strategy": 1.8053,
-      "benchmark": 2.636,
-      "drawdown": -0.2729
-    },
-    {
-      "date": "2026-09-11",
-      "strategy": 1.7846,
-      "benchmark": 2.5936,
-      "drawdown": -0.2813
-    },
-    {
-      "date": "2026-09-14",
-      "strategy": 1.8187,
-      "benchmark": 2.5755,
-      "drawdown": -0.2676
-    },
-    {
-      "date": "2026-09-15",
-      "strategy": 1.7685,
-      "benchmark": 2.5558,
       "drawdown": -0.2878
     },
     {
+      "date": "2026-08-06",
+      "strategy": 1.9208,
+      "benchmark": 2.4932,
+      "drawdown": -0.2977
+    },
+    {
+      "date": "2026-08-07",
+      "strategy": 1.9218,
+      "benchmark": 2.4836,
+      "drawdown": -0.2973
+    },
+    {
+      "date": "2026-08-10",
+      "strategy": 1.9266,
+      "benchmark": 2.523,
+      "drawdown": -0.2955
+    },
+    {
+      "date": "2026-08-11",
+      "strategy": 1.9544,
+      "benchmark": 2.5338,
+      "drawdown": -0.2854
+    },
+    {
+      "date": "2026-08-12",
+      "strategy": 2.0139,
+      "benchmark": 2.5561,
+      "drawdown": -0.2636
+    },
+    {
+      "date": "2026-08-13",
+      "strategy": 2.0817,
+      "benchmark": 2.5844,
+      "drawdown": -0.2388
+    },
+    {
+      "date": "2026-08-14",
+      "strategy": 2.1059,
+      "benchmark": 2.5726,
+      "drawdown": -0.23
+    },
+    {
+      "date": "2026-08-17",
+      "strategy": 2.074,
+      "benchmark": 2.5752,
+      "drawdown": -0.2416
+    },
+    {
+      "date": "2026-08-18",
+      "strategy": 2.0415,
+      "benchmark": 2.5444,
+      "drawdown": -0.2535
+    },
+    {
+      "date": "2026-08-19",
+      "strategy": 2.0208,
+      "benchmark": 2.5113,
+      "drawdown": -0.2611
+    },
+    {
+      "date": "2026-08-20",
+      "strategy": 1.9981,
+      "benchmark": 2.5233,
+      "drawdown": -0.2694
+    },
+    {
+      "date": "2026-08-21",
+      "strategy": 2.0154,
+      "benchmark": 2.5396,
+      "drawdown": -0.2631
+    },
+    {
+      "date": "2026-08-24",
+      "strategy": 1.9906,
+      "benchmark": 2.5137,
+      "drawdown": -0.2721
+    },
+    {
+      "date": "2026-08-25",
+      "strategy": 2.0575,
+      "benchmark": 2.5366,
+      "drawdown": -0.2477
+    },
+    {
+      "date": "2026-08-26",
+      "strategy": 2.083,
+      "benchmark": 2.5738,
+      "drawdown": -0.2384
+    },
+    {
+      "date": "2026-08-27",
+      "strategy": 2.1168,
+      "benchmark": 2.5818,
+      "drawdown": -0.226
+    },
+    {
+      "date": "2026-08-28",
+      "strategy": 2.1397,
+      "benchmark": 2.6018,
+      "drawdown": -0.2176
+    },
+    {
+      "date": "2026-08-31",
+      "strategy": 2.1855,
+      "benchmark": 2.5904,
+      "drawdown": -0.2008
+    },
+    {
+      "date": "2026-09-01",
+      "strategy": 2.2138,
+      "benchmark": 2.6365,
+      "drawdown": -0.1905
+    },
+    {
+      "date": "2026-09-02",
+      "strategy": 2.1695,
+      "benchmark": 2.5924,
+      "drawdown": -0.2067
+    },
+    {
+      "date": "2026-09-03",
+      "strategy": 2.18,
+      "benchmark": 2.5752,
+      "drawdown": -0.2029
+    },
+    {
+      "date": "2026-09-04",
+      "strategy": 2.227,
+      "benchmark": 2.6141,
+      "drawdown": -0.1857
+    },
+    {
+      "date": "2026-09-07",
+      "strategy": 2.1961,
+      "benchmark": 2.6577,
+      "drawdown": -0.197
+    },
+    {
+      "date": "2026-09-08",
+      "strategy": 2.1291,
+      "benchmark": 2.6453,
+      "drawdown": -0.2215
+    },
+    {
+      "date": "2026-09-09",
+      "strategy": 2.1565,
+      "benchmark": 2.6497,
+      "drawdown": -0.2115
+    },
+    {
+      "date": "2026-09-10",
+      "strategy": 2.14,
+      "benchmark": 2.636,
+      "drawdown": -0.2175
+    },
+    {
+      "date": "2026-09-11",
+      "strategy": 2.1155,
+      "benchmark": 2.5936,
+      "drawdown": -0.2265
+    },
+    {
+      "date": "2026-09-14",
+      "strategy": 2.1559,
+      "benchmark": 2.5755,
+      "drawdown": -0.2117
+    },
+    {
+      "date": "2026-09-15",
+      "strategy": 2.0964,
+      "benchmark": 2.5558,
+      "drawdown": -0.2335
+    },
+    {
       "date": "2026-09-16",
-      "strategy": 1.7782,
+      "strategy": 2.1079,
       "benchmark": 2.5747,
-      "drawdown": -0.2839
+      "drawdown": -0.2292
     },
     {
       "date": "2026-09-17",
-      "strategy": 1.7476,
+      "strategy": 2.0715,
       "benchmark": 2.5994,
-      "drawdown": -0.2962
-    },
-    {
-      "date": "2026-09-18",
-      "strategy": 1.8024,
-      "benchmark": 2.6495,
-      "drawdown": -0.2741
-    },
-    {
-      "date": "2026-09-21",
-      "strategy": 1.816,
-      "benchmark": 2.6797,
-      "drawdown": -0.2686
-    },
-    {
-      "date": "2026-09-22",
-      "strategy": 1.8235,
-      "benchmark": 2.6843,
-      "drawdown": -0.2656
-    },
-    {
-      "date": "2026-09-23",
-      "strategy": 1.8277,
-      "benchmark": 2.7043,
-      "drawdown": -0.2639
-    },
-    {
-      "date": "2026-09-24",
-      "strategy": 1.8182,
-      "benchmark": 2.6969,
-      "drawdown": -0.2678
-    },
-    {
-      "date": "2026-09-29",
-      "strategy": 1.7888,
-      "benchmark": 2.6748,
-      "drawdown": -0.2796
-    },
-    {
-      "date": "2026-09-30",
-      "strategy": 1.7592,
-      "benchmark": 2.6921,
-      "drawdown": -0.2915
-    },
-    {
-      "date": "2026-10-01",
-      "strategy": 1.7933,
-      "benchmark": 2.7154,
-      "drawdown": -0.2778
-    },
-    {
-      "date": "2026-10-02",
-      "strategy": 1.8151,
-      "benchmark": 2.7222,
-      "drawdown": -0.269
-    },
-    {
-      "date": "2026-10-05",
-      "strategy": 1.8973,
-      "benchmark": 2.7917,
-      "drawdown": -0.2359
-    },
-    {
-      "date": "2026-10-06",
-      "strategy": 1.9448,
-      "benchmark": 2.7979,
-      "drawdown": -0.2168
-    },
-    {
-      "date": "2026-10-07",
-      "strategy": 1.9305,
-      "benchmark": 2.7969,
-      "drawdown": -0.2225
-    },
-    {
-      "date": "2026-10-08",
-      "strategy": 1.9114,
-      "benchmark": 2.7693,
-      "drawdown": -0.2302
-    },
-    {
-      "date": "2026-10-12",
-      "strategy": 1.9493,
-      "benchmark": 2.7686,
-      "drawdown": -0.215
-    },
-    {
-      "date": "2026-10-13",
-      "strategy": 1.9287,
-      "benchmark": 2.7147,
-      "drawdown": -0.2233
-    },
-    {
-      "date": "2026-10-14",
-      "strategy": 1.9145,
-      "benchmark": 2.7307,
-      "drawdown": -0.2289
-    },
-    {
-      "date": "2026-10-15",
-      "strategy": 1.8914,
-      "benchmark": 2.6377,
-      "drawdown": -0.2383
-    },
-    {
-      "date": "2026-10-16",
-      "strategy": 1.9135,
-      "benchmark": 2.6456,
-      "drawdown": -0.2294
-    },
-    {
-      "date": "2026-10-19",
-      "strategy": 1.8975,
-      "benchmark": 2.6294,
-      "drawdown": -0.2358
-    },
-    {
-      "date": "2026-10-20",
-      "strategy": 1.8673,
-      "benchmark": 2.5996,
-      "drawdown": -0.248
-    },
-    {
-      "date": "2026-10-21",
-      "strategy": 1.8809,
-      "benchmark": 2.6331,
       "drawdown": -0.2425
     },
     {
+      "date": "2026-09-18",
+      "strategy": 2.1365,
+      "benchmark": 2.6495,
+      "drawdown": -0.2188
+    },
+    {
+      "date": "2026-09-21",
+      "strategy": 2.1526,
+      "benchmark": 2.6797,
+      "drawdown": -0.2129
+    },
+    {
+      "date": "2026-09-22",
+      "strategy": 2.1615,
+      "benchmark": 2.6843,
+      "drawdown": -0.2096
+    },
+    {
+      "date": "2026-09-23",
+      "strategy": 2.1666,
+      "benchmark": 2.7043,
+      "drawdown": -0.2078
+    },
+    {
+      "date": "2026-09-24",
+      "strategy": 2.1553,
+      "benchmark": 2.6969,
+      "drawdown": -0.2119
+    },
+    {
+      "date": "2026-09-29",
+      "strategy": 2.1205,
+      "benchmark": 2.6748,
+      "drawdown": -0.2246
+    },
+    {
+      "date": "2026-09-30",
+      "strategy": 2.0854,
+      "benchmark": 2.6921,
+      "drawdown": -0.2375
+    },
+    {
+      "date": "2026-10-01",
+      "strategy": 2.1258,
+      "benchmark": 2.7154,
+      "drawdown": -0.2227
+    },
+    {
+      "date": "2026-10-02",
+      "strategy": 2.1516,
+      "benchmark": 2.7222,
+      "drawdown": -0.2133
+    },
+    {
+      "date": "2026-10-05",
+      "strategy": 2.249,
+      "benchmark": 2.7917,
+      "drawdown": -0.1776
+    },
+    {
+      "date": "2026-10-06",
+      "strategy": 2.3053,
+      "benchmark": 2.7979,
+      "drawdown": -0.1571
+    },
+    {
+      "date": "2026-10-07",
+      "strategy": 2.2884,
+      "benchmark": 2.7969,
+      "drawdown": -0.1632
+    },
+    {
+      "date": "2026-10-08",
+      "strategy": 2.2658,
+      "benchmark": 2.7693,
+      "drawdown": -0.1715
+    },
+    {
+      "date": "2026-10-12",
+      "strategy": 2.3107,
+      "benchmark": 2.7686,
+      "drawdown": -0.1551
+    },
+    {
+      "date": "2026-10-13",
+      "strategy": 2.2862,
+      "benchmark": 2.7147,
+      "drawdown": -0.164
+    },
+    {
+      "date": "2026-10-14",
+      "strategy": 2.2695,
+      "benchmark": 2.7307,
+      "drawdown": -0.1701
+    },
+    {
+      "date": "2026-10-15",
+      "strategy": 2.2421,
+      "benchmark": 2.6377,
+      "drawdown": -0.1802
+    },
+    {
+      "date": "2026-10-16",
+      "strategy": 2.2682,
+      "benchmark": 2.6456,
+      "drawdown": -0.1706
+    },
+    {
+      "date": "2026-10-19",
+      "strategy": 2.2493,
+      "benchmark": 2.6294,
+      "drawdown": -0.1775
+    },
+    {
+      "date": "2026-10-20",
+      "strategy": 2.2135,
+      "benchmark": 2.5996,
+      "drawdown": -0.1906
+    },
+    {
+      "date": "2026-10-21",
+      "strategy": 2.2296,
+      "benchmark": 2.6331,
+      "drawdown": -0.1847
+    },
+    {
       "date": "2026-10-22",
-      "strategy": 1.8637,
+      "strategy": 2.2093,
       "benchmark": 2.5855,
-      "drawdown": -0.2494
+      "drawdown": -0.1922
     },
     {
       "date": "2026-11-23",
-      "strategy": 1.5618,
+      "strategy": 1.8514,
       "benchmark": 2.6414,
-      "drawdown": -0.371
+      "drawdown": -0.323
     },
     {
       "date": "2026-11-24",
-      "strategy": 1.6951,
+      "strategy": 2.0094,
       "benchmark": 2.8789,
-      "drawdown": -0.3173
+      "drawdown": -0.2653
     },
     {
       "date": "2026-11-25",
-      "strategy": 1.6293,
+      "strategy": 1.9313,
       "benchmark": 2.7407,
-      "drawdown": -0.3438
+      "drawdown": -0.2938
     }
   ]
 }
