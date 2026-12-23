@@ -1,5 +1,11 @@
 {
-  "holdings": [],
-  "last_rebalance_date": null,
-  "updated_at": null
+  "holdings": [
+    "2368",
+    "2449",
+    "1519",
+    "2882",
+    "3661"
+  ],
+  "last_rebalance_date": "2026-12-23",
+  "updated_at": "2026-12-23T15:32:39+08:00"
 }
