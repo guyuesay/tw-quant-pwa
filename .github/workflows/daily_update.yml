@@ -1,1 +1,64 @@
 
+name: TW Quant Daily Update
+
+on:
+  schedule:
+    # 週一至週五 UTC 10:00 = 台灣時間 18:00（盤後三大法人籌碼已全數公布）
+    - cron: '0 10 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force_rebalance:
+        description: '強制將今日視為換股再平衡日'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore FinMind & TWSE incremental cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: tw-quant-cache-${{ github.run_id }}
+          restore-keys: |
+            tw-quant-cache-
+
+      - name: Run daily quant pipeline
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+          FORCE_REBALANCE: ${{ inputs.force_rebalance }}
+        run: |
+          if [ "$FORCE_REBALANCE" = "true" ]; then
+            python scripts/daily_update.py --force-rebalance
+          else
+            python scripts/daily_update.py
+          fi
+
+      - name: Commit and push updated JSON
+        run: |
+          git config user.name "tw-quant-bot"
+          git config user.email "tw-quant-bot@users.noreply.github.com"
+          git add docs/data/dashboard_data.json docs/data/portfolio_state.json
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): update daily quant signals ($(TZ='Asia/Taipei' date +'%Y-%m-%d'))"
+            git push
+          fi
