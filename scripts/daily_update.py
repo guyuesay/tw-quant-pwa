@@ -92,8 +92,31 @@ FINMIND_TOKEN = os.getenv("FINMIND_TOKEN", "").strip()
 
 
 # ==========================================
-# 工具函式：安全數值與原子寫入
+# 工具函式：統一日期型別、安全數值與原子寫入
 # ==========================================
+def normalize_date_series(values) -> pd.Series:
+    """
+    將任何日期序列統一轉為無時區、去時間、datetime64[ns] 型別，
+    避免 pandas 2.x/3.x 出現 datetime64[s] / datetime64[us] / object 合併失敗。
+    """
+    dt = pd.to_datetime(values, errors="coerce")
+    if isinstance(dt, pd.DatetimeIndex):
+        if dt.tz is not None:
+            dt = dt.tz_localize(None)
+        return pd.Series(dt.normalize(), dtype="datetime64[ns]")
+    if getattr(dt.dt, "tz", None) is not None:
+        dt = dt.dt.tz_localize(None)
+    return dt.dt.normalize().astype("datetime64[ns]")
+
+
+def empty_chips_df() -> pd.DataFrame:
+    return pd.DataFrame({
+        "date": pd.Series(dtype="datetime64[ns]"),
+        "foreign_net": pd.Series(dtype="float64"),
+        "trust_net": pd.Series(dtype="float64"),
+    })
+
+
 def safe_float(val, digits: int = 4, default: float = 0.0) -> float:
     try:
         f = float(val)
@@ -124,10 +147,9 @@ def generate_demo_market_data(stock_map: dict, lookback_years: int = 4) -> tuple
     rng = np.random.default_rng(202612)
     end_dt = pd.Timestamp(datetime.now(TAIPEI_TZ).date())
     start_dt = end_dt - pd.DateOffset(years=lookback_years)
-    dates = pd.bdate_range(start=start_dt, end=end_dt)
+    dates = normalize_date_series(pd.bdate_range(start=start_dt, end=end_dt))
     n_days = len(dates)
 
-    # 總經序列
     market_ret = rng.normal(0.00045, 0.0105, n_days)
     taiex = 17500.0 * np.cumprod(1.0 + market_ret)
     usd_twd = 31.4 + np.cumsum(rng.normal(0.0005, 0.045, n_days))
@@ -142,20 +164,17 @@ def generate_demo_market_data(stock_map: dict, lookback_years: int = 4) -> tuple
         "sox_ret": sox_ret,
     })
 
-    # 注入溫和可學習的籌碼與季底作帳訊號，讓 Demo 畫面呈現真實指標特徵
     records = []
-    for idx, (sid, sname) in enumerate(stock_map.items()):
+    for idx, (sid, _) in enumerate(stock_map.items()):
         shares_out = float(rng.uniform(8e7, 2.5e9) if idx >= 3 else rng.uniform(3e9, 2.5e10))
         base_price = float(rng.uniform(45, 950))
         beta = float(rng.uniform(0.75, 1.35))
 
-        # 模擬真實法人連續買超慣性 (AR1 序列)
         trust_raw = rng.normal(0, 0.03, n_days)
         foreign_raw = rng.normal(0, 0.06, n_days)
         trust_signal = pd.Series(trust_raw).ewm(span=6).mean().values
         foreign_signal = pd.Series(foreign_raw).ewm(span=8).mean().values
 
-        # 模擬籌碼動能對未來數日之溫和正向超額報酬 (供 Demo 預覽畫面使用)
         alpha_drift = np.zeros(n_days)
         for t in range(5, n_days):
             alpha_drift[t] = 0.18 * trust_signal[t - 2] + 0.08 * foreign_signal[t - 2]
@@ -191,7 +210,6 @@ def fetch_twse_company_meta(stock_map: dict) -> tuple[dict, dict]:
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file = CACHE_DIR / "twse_meta.json"
-    # 每 7 天刷新一次上市公司基本資料
     if cache_file.exists():
         age_days = (time.time() - cache_file.stat().st_mtime) / 86400.0
         if age_days < 7:
@@ -223,16 +241,18 @@ def fetch_finmind_chips_incremental(stock_id: str, start_date: str, end_date: st
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file = CACHE_DIR / f"chips_{stock_id}.parquet"
-    existing = pd.DataFrame(columns=["date", "foreign_net", "trust_net"])
+    existing = empty_chips_df()
     fetch_start = start_date
 
     if cache_file.exists():
-        existing = pd.read_parquet(cache_file)
-        existing["date"] = pd.to_datetime(existing["date"])
-        if not existing.empty:
-            last_dt = existing["date"].max()
-            # 往前重疊抓 3 天避免假日或修正遺漏
-            fetch_start = (last_dt - timedelta(days=3)).strftime("%Y-%m-%d")
+        try:
+            existing = pd.read_parquet(cache_file)
+            existing["date"] = normalize_date_series(existing["date"])
+            if not existing.empty:
+                last_dt = existing["date"].max()
+                fetch_start = (last_dt - timedelta(days=3)).strftime("%Y-%m-%d")
+        except Exception:
+            existing = empty_chips_df()
 
     if fetch_start > end_date:
         return existing
@@ -255,10 +275,14 @@ def fetch_finmind_chips_incremental(stock_id: str, start_date: str, end_date: st
             raw = pd.DataFrame(payload["data"])
             raw["net"] = raw["buy"].astype(float) - raw["sell"].astype(float)
             pivot = raw.pivot_table(index="date", columns="name", values="net", aggfunc="sum").fillna(0.0)
-            new_df = pd.DataFrame({"date": pd.to_datetime(pivot.index)})
-            new_df["foreign_net"] = pivot.get("Foreign_Investor", pd.Series(0.0, index=pivot.index)).values
-            new_df["trust_net"] = pivot.get("Investment_Trust", pd.Series(0.0, index=pivot.index)).values
-            combined = pd.concat([existing, new_df], ignore_index=True)
+            new_df = pd.DataFrame({
+                "date": normalize_date_series(pivot.index),
+                "foreign_net": pivot.get("Foreign_Investor", pd.Series(0.0, index=pivot.index)).astype(float).values,
+                "trust_net": pivot.get("Investment_Trust", pd.Series(0.0, index=pivot.index)).astype(float).values,
+            })
+            parts = [df_p for df_p in (existing, new_df) if not df_p.empty]
+            combined = pd.concat(parts, ignore_index=True) if parts else empty_chips_df()
+            combined["date"] = normalize_date_series(combined["date"])
             combined = combined.drop_duplicates(subset=["date"], keep="last").sort_values("date").reset_index(drop=True)
             combined.to_parquet(cache_file, index=False)
             time.sleep(0.35)
@@ -266,6 +290,7 @@ def fetch_finmind_chips_incremental(stock_id: str, start_date: str, end_date: st
     except Exception as e:
         print(f"  [警告] FinMind {stock_id} 抓取失敗 ({e})，沿用快取資料。")
 
+    existing["date"] = normalize_date_series(existing["date"])
     return existing
 
 
@@ -281,9 +306,10 @@ def fetch_macro_data(start_date: str, end_date: str) -> pd.DataFrame:
             raise RuntimeError(f"無法從 Yahoo Finance 取得總經資料: {sym}")
         close_s = data["Close"].iloc[:, 0] if isinstance(data.columns, pd.MultiIndex) else data["Close"]
         s = pd.DataFrame({
-            "date": pd.to_datetime(close_s.index).tz_localize(None),
+            "date": normalize_date_series(close_s.index),
             col_name: close_s.values.astype(float),
-        })
+        }).dropna(subset=["date"])
+        s = s.drop_duplicates(subset=["date"], keep="last")
         dfs.append(s)
 
     macro = dfs[0]
@@ -291,6 +317,7 @@ def fetch_macro_data(start_date: str, end_date: str) -> pd.DataFrame:
         macro = macro.merge(d, on="date", how="outer")
 
     macro = macro.sort_values("date").ffill()
+    macro["date"] = normalize_date_series(macro["date"])
     macro["market_ret"] = macro["taiex"].pct_change()
     macro["sox_ret"] = macro["sox"].pct_change()
     return macro[["date", "taiex", "market_ret", "usd_twd", "sox_ret"]].dropna().reset_index(drop=True)
@@ -309,31 +336,38 @@ def load_real_market_data(stock_map: dict, lookback_years: int = 4) -> tuple[pd.
     shares_map, names_map = fetch_twse_company_meta(stock_map)
     macro_df = fetch_macro_data(start_str, end_str)
 
-    # 批次下載還原價量，速度較單檔快且穩定
     yf_symbols = [f"{sid}.TW" for sid in stock_map.keys()]
     raw_batch = yf.download(yf_symbols, start=start_str, end=yf_end, auto_adjust=True, group_by="ticker", progress=False)
 
     records = []
+    top_levels = set(raw_batch.columns.get_level_values(0)) if isinstance(raw_batch.columns, pd.MultiIndex) else set()
     for sid in stock_map.keys():
         sym = f"{sid}.TW"
         try:
-            sub = raw_batch[sym] if isinstance(raw_batch.columns, pd.MultiIndex) else raw_batch
+            if isinstance(raw_batch.columns, pd.MultiIndex):
+                if sym not in top_levels:
+                    print(f"  [跳過] {sym} 不在批次下載結果中")
+                    continue
+                sub = raw_batch[sym]
+            else:
+                sub = raw_batch
             sub = sub[["Open", "Close", "Volume"]].dropna()
             if sub.empty:
                 print(f"  [跳過] {sym} 無有效價量資料")
                 continue
             p_df = pd.DataFrame({
-                "date": pd.to_datetime(sub.index).tz_localize(None),
+                "date": normalize_date_series(sub.index),
                 "stock_id": sid,
                 "open": sub["Open"].values.astype(float),
                 "close": sub["Close"].values.astype(float),
                 "volume": sub["Volume"].values.astype(float),
-            })
+            }).drop_duplicates(subset=["date"], keep="last")
         except Exception as e:
             print(f"  [跳過] {sym} 解析失敗: {e}")
             continue
 
         chips_df = fetch_finmind_chips_incremental(sid, start_str, end_str)
+        chips_df["date"] = normalize_date_series(chips_df["date"])
         merged = p_df.merge(chips_df, on="date", how="left")
         merged["foreign_net"] = merged["foreign_net"].fillna(0.0)
         merged["trust_net"] = merged["trust_net"].fillna(0.0)
@@ -344,6 +378,8 @@ def load_real_market_data(stock_map: dict, lookback_years: int = 4) -> tuple[pd.
         raise RuntimeError("所有標的皆無法取得有效價量資料，請檢查網路連線。")
 
     panel = pd.concat(records, ignore_index=True)
+    panel["date"] = normalize_date_series(panel["date"])
+    macro_df["date"] = normalize_date_series(macro_df["date"])
     panel = panel.merge(macro_df, on="date", how="inner")
     panel = panel.sort_values(["stock_id", "date"]).reset_index(drop=True)
     print(f"真實資料載入完成，共 {len(panel):,} 筆日頻資料，最新交易日: {panel['date'].max().date()}")
@@ -358,9 +394,10 @@ def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
     建立完整年度工作日曆後再計算距離季底/年底交易日數，
     避免「當季尚未結束」時誤判最新一天為季底第 0 天。
     """
+    df["date"] = normalize_date_series(df["date"])
     min_date = df["date"].min()
     max_year = int(df["date"].max().year)
-    full_bdays = pd.bdate_range(start=min_date, end=f"{max_year}-12-31")
+    full_bdays = normalize_date_series(pd.bdate_range(start=min_date, end=f"{max_year}-12-31"))
 
     cal = pd.DataFrame({"date": full_bdays})
     cal["year"] = cal["date"].dt.year
@@ -370,7 +407,6 @@ def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
     cal["days_to_quarter_end"] = cal.groupby(["year", "quarter"]).cumcount(ascending=False)
     cal["days_to_year_end"] = cal.groupby("year").cumcount(ascending=False)
 
-    # 1: 季底前 15~4 個交易日(作帳拉抬期), 2: 季底前 3~0 個交易日(結帳警戒期), 0: 常態期
     cal["window_dressing_zone"] = np.where(
         cal["days_to_quarter_end"].between(4, 15), 1,
         np.where(cal["days_to_quarter_end"].between(0, 3), 2, 0),
@@ -397,13 +433,13 @@ def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
 def build_features(df: pd.DataFrame, horizon: int = 5) -> pd.DataFrame:
     df = add_calendar_features(df.copy())
 
-    macro = df[["date", "usd_twd", "sox_ret"]].drop_duplicates().sort_values("date")
+    macro = df[["date", "usd_twd", "sox_ret"]].drop_duplicates(subset=["date"]).sort_values("date")
     macro["usd_twd_chg_5d"] = macro["usd_twd"].pct_change(5)
     macro["sox_ret_5d"] = (1.0 + macro["sox_ret"]).rolling(5).apply(np.prod, raw=True) - 1.0
     df = df.merge(macro[["date", "usd_twd_chg_5d", "sox_ret_5d"]], on="date", how="left")
 
     def _stock_fe(g: pd.DataFrame) -> pd.DataFrame:
-        g = g.sort_values("date")
+        g = g.sort_values("date").copy()
         g["ret_1d"] = g["close"].pct_change(1)
         g["ret_5d"] = g["close"].pct_change(5)
         g["ret_20d"] = g["close"].pct_change(20)
@@ -432,7 +468,13 @@ def build_features(df: pd.DataFrame, horizon: int = 5) -> pd.DataFrame:
         g["fwd_excess_ret"] = g["fwd_ret"] - g["fwd_mkt_ret"]
         return g
 
-    df = df.groupby("stock_id", group_keys=False).apply(_stock_fe)
+    # 顯式逐檔處理，完整相容 pandas 2.x 與 pandas 3.0 (避免 groupby.apply 遺失 stock_id)
+    parts = []
+    for sid, g in df.groupby("stock_id", sort=False):
+        part = _stock_fe(g)
+        part["stock_id"] = sid
+        parts.append(part)
+    df = pd.concat(parts, ignore_index=True)
 
     df["mkt_cap"] = df["close"] * df["shares_outstanding"]
     df["mkt_cap_rank"] = df.groupby("date")["mkt_cap"].rank(pct=True)
@@ -476,7 +518,6 @@ def extract_feature_importances(model, X_val: pd.DataFrame, feature_cols: list) 
     if hasattr(model, "feature_importances_"):
         imp = np.asarray(model.feature_importances_, dtype=float)
         return imp / (imp.sum() + 1e-12)
-    # Fallback: 近似相關權重（供無 LightGBM 的極簡環境）
     preds = model.predict(X_val[feature_cols])
     corrs = np.array([abs(np.corrcoef(X_val[c].values, preds)[0, 1]) if X_val[c].std() > 0 else 0.0 for c in feature_cols])
     corrs = np.nan_to_num(corrs, nan=0.0)
@@ -620,11 +661,14 @@ def run_tw_backtest(
     rebal_turnovers = res.loc[res["turnover"] > 0, "turnover"]
     avg_turnover = float(rebal_turnovers.mean()) if not rebal_turnovers.empty else 0.0
 
-    daily_ic = oof_df.groupby("date").apply(
-        lambda g: spearmanr(g["pred_score"], g["fwd_excess_ret"]).correlation
-    ).dropna()
-    mean_ic = float(daily_ic.mean()) if not daily_ic.empty else 0.0
-    ic_std = float(daily_ic.std()) if len(daily_ic) > 1 else 0.0
+    ic_vals = []
+    for _, g in oof_df.groupby("date"):
+        if len(g) >= 3 and g["pred_score"].nunique() > 1 and g["fwd_excess_ret"].nunique() > 1:
+            corr = spearmanr(g["pred_score"], g["fwd_excess_ret"]).correlation
+            if not np.isnan(corr):
+                ic_vals.append(float(corr))
+    mean_ic = float(np.mean(ic_vals)) if ic_vals else 0.0
+    ic_std = float(np.std(ic_vals, ddof=1)) if len(ic_vals) > 1 else 0.0
     icir = mean_ic / ic_std if ic_std > 0 else 0.0
 
     metrics = {
@@ -682,8 +726,7 @@ def update_portfolio_and_export(
     latest_date = pd.Timestamp(latest_df["date"].iloc[0])
     latest_date_str = latest_date.strftime("%Y-%m-%d")
 
-    # 讀取歷史持股狀態
-    state = {"holdings": [], "last_rebalance_date": None, "trading_days_since_rebalance": 0}
+    state = {"holdings": [], "last_rebalance_date": None}
     if STATE_JSON_PATH.exists():
         try:
             state = json.loads(STATE_JSON_PATH.read_text(encoding="utf-8"))
@@ -693,14 +736,12 @@ def update_portfolio_and_export(
     prev_holdings = set(state.get("holdings", []))
     last_rebal_str = state.get("last_rebalance_date")
 
-    # 計算是否為再平衡執行日（首次建倉、強制執行、週五、或距上次換股達 5 個工作天）
     days_elapsed = 999
     if last_rebal_str:
         days_elapsed = len(pd.bdate_range(start=last_rebal_str, end=latest_date_str)) - 1
     is_friday = latest_date.weekday() == 4
     is_rebalance_day = force_rebalance or (not prev_holdings) or (days_elapsed >= rebalance_freq) or (is_friday and days_elapsed >= 3)
 
-    # 套用 Buffer Rule 計算訊號
     rank_map = dict(zip(latest_df["stock_id"], latest_df["rank"]))
     ordered_ids = latest_df["stock_id"].tolist()
 
@@ -711,7 +752,6 @@ def update_portfolio_and_export(
     bought = set(candidates[:needed])
     new_holdings = sorted(list(kept | bought), key=lambda x: rank_map.get(x, 9999))
 
-    # 若為正式模式且為再平衡日，更新持久化狀態檔 (Demo 模式不寫入，避免污染正式持股)
     if is_rebalance_day and not is_demo:
         new_state = {
             "holdings": new_holdings,
@@ -762,7 +802,6 @@ def update_portfolio_and_export(
         elif act == "SELL":
             actions["sell"].append(item)
 
-    # 市場與法人考核週期狀態
     r0 = latest_df.iloc[0]
     wd_zone = int(r0["window_dressing_zone"])
     wd_label_map = {
@@ -800,14 +839,12 @@ def update_portfolio_and_export(
         "alerts": alerts,
     }
 
-    # 特徵重要度 Top 8
     sorted_imp = sorted(imp_dict.items(), key=lambda x: x[1], reverse=True)[:8]
     feature_importance = [
         {"feature": k, "label": FEATURE_LABELS_ZH.get(k, k), "weight": safe_float(v, 4)}
         for k, v in sorted_imp
     ]
 
-    # 淨值曲線 (取每點 4 位小數，確保 JSON 精簡快速載入)
     equity_curve = [
         {
             "date": row["date"].strftime("%Y-%m-%d"),
