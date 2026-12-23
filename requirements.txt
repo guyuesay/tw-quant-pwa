@@ -1,0 +1,7 @@
+pandas>=2.1.0
+numpy>=1.26.0
+scipy>=1.11.0
+lightgbm>=4.3.0
+requests>=2.31.0
+yfinance>=0.2.40
+pyarrow>=15.0.0

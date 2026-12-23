@@ -1,0 +1,26 @@
+{
+  "name": "台股籌碼量化儀表板 | TW Quant",
+  "short_name": "TW Quant",
+  "description": "結合三大法人籌碼、季底作帳、MSCI 週期與 LightGBM 模型的台股自動更新量化決策 PWA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
