@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-台股多因子籌碼量化每日更新引擎 (Plan A: GitHub Actions -> docs/data/dashboard_data.json)
+台股多因子籌碼量化每日更新引擎 (Plan A: GitHub Actions -> docs/data/dashboard_data.json + Telegram 推播)
 
 功能：
 1. 串接台灣證交所 OpenAPI (股本/簡稱)、FinMind API v4 (三大法人買賣超)、yfinance (還原價量/總經)
@@ -8,9 +8,11 @@
 3. 建立時間週期(季底作帳/MSCI/外資長假)、標準化籌碼動能與交互特徵
 4. 執行 Purged Walk-Forward LightGBM 回測 (含 2.8 折手續費、0.3% 證交稅、Buffer Rule 換手緩衝)
 5. 使用最新 240 日訓練正式模型，產出次一交易日開盤操作訊號與 docs/data/dashboard_data.json
+6. 支援盤後自動推播格式化日報卡片至 Telegram Bot
 """
 
 import argparse
+import html
 import json
 import math
 import os
@@ -89,6 +91,9 @@ FEATURE_LABELS_ZH = {
 }
 
 FINMIND_TOKEN = os.getenv("FINMIND_TOKEN", "").strip()
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+DASHBOARD_URL = os.getenv("DASHBOARD_URL", "").strip()
 
 
 # ==========================================
@@ -468,7 +473,6 @@ def build_features(df: pd.DataFrame, horizon: int = 5) -> pd.DataFrame:
         g["fwd_excess_ret"] = g["fwd_ret"] - g["fwd_mkt_ret"]
         return g
 
-    # 顯式逐檔處理，完整相容 pandas 2.x 與 pandas 3.0 (避免 groupby.apply 遺失 stock_id)
     parts = []
     for sid, g in df.groupby("stock_id", sort=False):
         part = _stock_fe(g)
@@ -479,7 +483,6 @@ def build_features(df: pd.DataFrame, horizon: int = 5) -> pd.DataFrame:
     df["mkt_cap"] = df["close"] * df["shares_outstanding"]
     df["mkt_cap_rank"] = df.groupby("date")["mkt_cap"].rank(pct=True)
 
-    # 三大核心交互特徵
     df["window_dressing_score"] = (
         df["trust_cap_10d"] * (df["window_dressing_zone"] == 1).astype(float) * (1.0 - df["mkt_cap_rank"])
     )
@@ -556,7 +559,6 @@ def run_walk_forward_and_live(
 
     oof_df = pd.concat(preds_list, ignore_index=True)
 
-    # 使用最新 240 個有標籤交易日訓練正式推論模型，預測最新交易日 (T 日盤後)
     live_train_dates = unique_dates[-train_days:]
     live_train_df = labeled_df[labeled_df["date"].isin(live_train_dates)]
     live_model = create_model()
@@ -885,6 +887,116 @@ def update_portfolio_and_export(
 
 
 # ==========================================
+# 6. Telegram 盤後自動推播模組 (HTML 格式)
+# ==========================================
+def format_telegram_message(payload: dict, dashboard_url: str = "") -> str:
+    meta = payload["meta"]
+    reg = payload["market_regime"]
+    metrics = payload["metrics"]
+    actions = payload["actions"]
+
+    def _pct(v: float, digits: int = 2) -> str:
+        return f"{v * 100:+.{digits}f}%"
+
+    def _lots(v: int) -> str:
+        return f"{v:+,d}張"
+
+    def _fmt_stock_lines(items: list[dict], empty_text: str = "無") -> list[str]:
+        if not items:
+            return [f"  • {empty_text}"]
+        lines = []
+        for s in items:
+            sid = html.escape(str(s["stock_id"]))
+            name = html.escape(str(s["name"]))
+            lines.append(
+                f"  • <b>#{s['rank']} {sid} {name}</b>｜收 {s['close']:.1f} ({_pct(s['ret_5d'], 1)})"
+                f"\n    投信 {_lots(s['trust_net_lots'])}｜外資 {_lots(s['foreign_net_lots'])}"
+            )
+        return lines
+
+    title_prefix = "🧪 [Demo] " if meta.get("is_demo") else "📊 "
+    lines = [
+        f"{title_prefix}<b>台股籌碼量化日報｜{html.escape(meta['latest_trade_date'])}</b>",
+        "",
+        "🏛 <b>大盤與總經狀態</b>",
+        f"  • 加權指數：<b>{reg['taiex_close']:,.2f}</b> ({_pct(reg['taiex_ret_1d'])})",
+        f"  • 美元兌台幣：<b>{reg['usd_twd']:.3f}</b> (5日 {_pct(reg['usd_twd_chg_5d'])})",
+        f"  • 費半 5日動能：<b>{_pct(reg['sox_ret_5d'])}</b>",
+        f"  • 法人週期：{html.escape(reg['window_dressing_label'])}（距季底 {reg['days_to_quarter_end']} 日）",
+    ]
+
+    alert_icons = {"danger": "🚨", "warm": "🔥", "info": "ℹ️", "ok": "✅"}
+    for alert in reg.get("alerts", []):
+        icon = alert_icons.get(alert.get("level", "info"), "•")
+        lines.append(f"  {icon} {html.escape(alert.get('text', ''))}")
+
+    lines.append("")
+    if meta.get("is_rebalance_day"):
+        lines.append("🔔 <b>【今日為換股日】次交易日開盤執行以下動作：</b>")
+    else:
+        lines.append("👀 <b>【今日非換股日】以下為最新籌碼模擬預覽：</b>")
+
+    lines.append("")
+    lines.append(f"🔴 <b>買進清單 (BUY: {len(actions['buy'])})</b>")
+    lines.extend(_fmt_stock_lines(actions["buy"]))
+
+    lines.append(f"🔵 <b>續抱清單 (HOLD: {len(actions['hold'])})</b>")
+    lines.extend(_fmt_stock_lines(actions["hold"]))
+
+    lines.append(f"🟢 <b>賣出清單 (SELL: {len(actions['sell'])})</b>")
+    lines.extend(_fmt_stock_lines(actions["sell"]))
+
+    lines.extend([
+        "",
+        f"📈 樣本外 CAGR <b>{_pct(metrics['strategy_cagr'], 1)}</b>｜MDD <b>{metrics['mdd'] * 100:.1f}%</b>｜Rank IC <b>{metrics['rank_ic']:.4f}</b>",
+    ])
+    if dashboard_url:
+        safe_url = html.escape(dashboard_url, quote=True)
+        lines.append(f'🔗 <a href="{safe_url}">開啟完整量化儀表板</a>')
+
+    msg = "\n".join(lines)
+    if len(msg) > 4000:
+        msg = msg[:3980] + "\n...(內容過長已截斷)"
+    return msg
+
+
+def send_telegram_notification(payload: dict) -> bool:
+    """發送日報至 Telegram（支援多組 Chat ID 以逗號分隔；失敗不影響主資料更新）"""
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        print("[略過推播] 未設定 TELEGRAM_BOT_TOKEN 或 TELEGRAM_CHAT_ID。")
+        return False
+
+    import requests
+
+    text = format_telegram_message(payload, dashboard_url=DASHBOARD_URL)
+    chat_ids = [cid.strip() for cid in TELEGRAM_CHAT_ID.split(",") if cid.strip()]
+    api_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+
+    all_ok = True
+    for cid in chat_ids:
+        try:
+            resp = requests.post(
+                api_url,
+                json={
+                    "chat_id": cid,
+                    "text": text,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": True,
+                },
+                timeout=15,
+            )
+            if resp.status_code == 200 and resp.json().get("ok"):
+                print(f"[推播成功] 已發送 Telegram 日報至 chat_id={cid}")
+            else:
+                all_ok = False
+                print(f"[推播失敗] chat_id={cid}, HTTP={resp.status_code}, 回應={resp.text[:200]}")
+        except Exception as e:
+            all_ok = False
+            print(f"[推播異常] chat_id={cid}, 錯誤類型={type(e).__name__}")
+    return all_ok
+
+
+# ==========================================
 # 主程式進入點
 # ==========================================
 def main():
@@ -895,6 +1007,7 @@ def main():
     parser.add_argument("--buffer-k", type=int, default=10, help="換手緩衝排名門檻（預設 10）")
     parser.add_argument("--rebalance-freq", type=int, default=5, help="再平衡頻率/交易日（預設 5）")
     parser.add_argument("--force-rebalance", action="store_true", help="強制將最新交易日視為換股日")
+    parser.add_argument("--no-telegram", action="store_true", help="本次執行略過 Telegram 推播")
     args = parser.parse_args()
 
     if args.demo:
@@ -931,6 +1044,9 @@ def main():
         f"MDD: {metrics['mdd']:.2%} | BUY: {len(payload['actions']['buy'])} / "
         f"HOLD: {len(payload['actions']['hold'])} / SELL: {len(payload['actions']['sell'])}"
     )
+
+    if not args.no_telegram and not args.demo:
+        send_telegram_notification(payload)
 
 
 if __name__ == "__main__":
